@@ -1,0 +1,19 @@
+{
+  "name": "Sample Trader, not an MSE (fictional)",
+  "is_mse": false,
+  "is_startup": false,
+  "is_oem": false,
+  "avg_turnover_lakh": 40,
+  "experience_years": 2,
+  "max_similar_qty_one_year": 200,
+  "oem_turnover_lakh": 500,
+  "local_content_pct": 60,
+  "has_bis": false,
+  "documents": [
+    "Bidder Turnover",
+    "Experience Criteria",
+    "Past Performance",
+    "OEM Authorization Certificate"
+  ],
+  "oem_experience_years": 2
+}

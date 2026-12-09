@@ -1,0 +1,20 @@
+{
+ "name": "Example established maker",
+ "is_mse": false,
+ "is_startup": false,
+ "is_oem": true,
+ "avg_turnover_lakh": 600,
+ "experience_years": 8,
+ "max_similar_qty_one_year": 5000,
+ "local_content_pct": 70,
+ "has_bis": true,
+ "documents": [
+  "Local content certificate (Make in India)",
+  "BIS licence",
+  "Bidder Turnover",
+  "Experience Criteria",
+  "Past Performance",
+  "OEM Authorization Certificate",
+  "OEM Annual Turnover"
+ ]
+}

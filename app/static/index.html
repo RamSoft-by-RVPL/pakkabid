@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PakkaBid</title>
+<link rel="icon" type="image/svg+xml" href="/static/img/brand/icon.svg">
+<link rel="preload" href="/static/fonts/plex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar"><div class="top">
+  <a class="brand" href="#/"><img class="brand-logo" src="/static/img/brand/logo.svg" alt="PakkaBid" width="96" height="26"></a>
+  <nav class="tabs" aria-label="Views"><a href="#/" data-tab="week" data-for="bidder">This week</a><a href="#/all" data-tab="all" data-for="bidder">All tenders</a><a href="#/more" data-tab="more" data-for="bidder">Open more<span class="new">NEW</span></a><a href="#/patterns" data-tab="patterns" data-for="bidder">Patterns</a><a href="#/screen" data-tab="screen" data-for="buyer" hidden>Screen vendors</a><a href="#/gem" data-tab="gem">Find on GeM</a></nav>
+  <div class="top-actions">
+    <button class="who" id="profileBtn" type="button" hidden></button>
+    <button class="btn" id="uploadBtn" type="button">Find a bid by number</button>
+    <div class="acct">
+      <button class="who" id="acctBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="acctMenu"><span>Account</span></button>
+      <div class="acct-menu" id="acctMenu" role="menu" hidden>
+        <p class="acct-id" id="acctId"></p>
+        <a role="menuitem" href="#/company" data-for="bidder">Company profile</a>
+        <a role="menuitem" href="#/packs" data-for="bidder">Bid packs</a>
+        <a role="menuitem" href="/onboarding" id="setupAgain">Run the company setup again</a>
+        <button type="button" role="menuitem" id="switchRole">Switch to screening vendors</button>
+        <a role="menuitem" href="/logout">Log out</a>
+      </div>
+    </div>
+    <input id="file" type="file" accept="application/pdf" hidden>
+  </div>
+</div></header>
+<div id="notice" class="notice" hidden></div>
+<main id="view" tabindex="-1"><p class="loading">Reading the tenders</p></main>
+
+<aside id="sheet" class="sheet-panel" aria-label="Where the tender says this">
+  <div class="sheet-bar">
+    <span id="sheetWhere"></span>
+    <span class="sheet-nav">
+      <button type="button" class="link" data-step="-1">Previous</button>
+      <button type="button" class="link" data-step="1">Next</button>
+      <a class="link" id="sheetOpen" target="_blank" rel="noopener">Open the PDF</a>
+      <button type="button" class="btn plain" id="sheetClose">Close</button>
+    </span>
+  </div>
+  <div class="sheet-note">
+    <h2 id="sheetTitle"></h2>
+    <p id="sheetDetail"></p>
+    <p id="sheetQuote" class="quote" hidden></p>
+    <button type="button" class="ref" id="sheetAlt" hidden></button>
+  </div>
+  <div class="pdf-frame"></div>
+</aside>
+
+<dialog id="profileDlg" aria-labelledby="pfTitle">
+  <form method="dialog" id="profileForm">
+    <div class="dlg-head">
+      <h2 id="pfTitle">Who is bidding</h2>
+      <button class="btn plain" type="button" id="pfClose" aria-label="Close profile">Close</button>
+    </div>
+    <div class="presets" id="presets"></div>
+    <label class="field"><span>Company name</span><input name="name" required autofocus></label>
+    <div class="field about">
+      <label for="pfAbout"><span>The firm in your own words: what it makes or sells, how much, since when</span></label>
+      <textarea id="pfAbout" name="about" rows="3" placeholder="e.g. We make stainless steel vessels in Ludhiana, about 1,000 units a month. Turnover around 2 crore, in business since 2017. Udyam registered."></textarea>
+      <div class="about-act"><button type="button" class="btn sm" id="aboutRead">Read it and fill the form</button><span class="dim">Read by fixed rules, not AI. You see every line before it is used.</span></div>
+      <div id="aboutOut" class="about-out" hidden></div>
+    </div>
+    <label class="field"><span>What the firm sells, for matching and GeM auto-sync (comma between items)</span><input name="sells" placeholder="e.g. office chair, steel almirah, CCTV camera"></label>
+    <div class="row2">
+      <label class="field"><span>Average yearly turnover, last 3 years (lakh)</span><input name="avg_turnover_lakh" type="number" min="0" step="1" required></label>
+      <label class="field"><span>Years of experience in this line</span><input name="experience_years" type="number" min="0" step="1" required></label>
+    </div>
+    <div class="row2">
+      <label class="field"><span>Most units of similar goods supplied to government in one year</span><input name="max_similar_qty_one_year" type="number" min="0" step="1"></label>
+      <label class="field"><span>Local content of the product (%)</span><input name="local_content_pct" type="number" min="0" max="100" step="1"></label>
+      <label class="field"><span>Manufacturer's turnover, if the firm resells (lakh)</span><input name="oem_turnover_lakh" type="number" min="0" step="1"></label>
+      <label class="field"><span>Manufacturer's years of supply, if the firm resells</span><input name="oem_experience_years" type="number" min="0" step="1"></label>
+      <label class="field"><span>Manufacturer's most units supplied in one year</span><input name="oem_max_similar_qty_one_year" type="number" min="0" step="1"></label>
+      <label class="field"><span>BIS licence for the product</span><select name="has_bis"><option value="">Not sure</option><option value="yes">Held</option><option value="no">Not held</option></select></label>
+    </div>
+    <div class="checks">
+      <label class="tick"><input type="checkbox" name="is_mse"><span>Registered MSE (Udyam)</span></label>
+      <label class="tick"><input type="checkbox" name="is_startup"><span>DPIIT recognised startup</span></label>
+      <label class="tick"><input type="checkbox" name="is_oem"><span>Makes the product itself (OEM)</span></label>
+    </div>
+    <fieldset class="docs-set">
+      <legend>Documents the company already has</legend>
+      <div id="docList" class="doc-grid"></div>
+    </fieldset>
+    <details class="more-fields">
+      <summary>Letterhead and signatory, for the letters in the bid pack (optional)</summary>
+      <div class="row2">
+        <label class="field"><span>Registered address</span><input name="address"></label>
+        <label class="field"><span>Place of signing</span><input name="place"></label>
+        <label class="field"><span>GSTIN</span><input name="gstin"></label>
+        <label class="field"><span>PAN</span><input name="pan"></label>
+        <label class="field"><span>Udyam number</span><input name="udyam_no"></label>
+        <label class="field"><span>DPIIT number</span><input name="dpiit_no"></label>
+        <label class="field"><span>Signatory name</span><input name="signatory_name"></label>
+        <label class="field"><span>Signatory designation</span><input name="signatory_designation"></label>
+        <label class="field"><span>Firm phone (letterhead)</span><input name="phone" type="tel" autocomplete="tel"></label>
+        <label class="field"><span>Firm email (letterhead)</span><input name="email" type="text" inputmode="email" autocomplete="email"></label>
+      </div>
+    </details>
+    <div class="dlg-foot">
+      <button class="btn" value="save" type="submit">Save profile</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="bidDlg" aria-labelledby="bidTitle">
+  <form method="dialog" id="bidForm">
+    <div class="dlg-head">
+      <h2 id="bidTitle">Find a bid by number</h2>
+      <button class="btn plain" type="button" id="bidClose" aria-label="Close">Close</button>
+    </div>
+    <label class="field"><span>GeM bid number</span><input name="no" placeholder="GEM/2026/B/1234567" autocomplete="off" required></label>
+    <p class="dim small" id="bidMsg">PakkaBid pulls the bid from GeM, reads it and opens it. It can take up to a minute.</p>
+    <p class="dim small bid-alt">Have the PDF instead? <button type="button" class="link" id="bidUpload">Upload it</button></p>
+    <div class="dlg-foot">
+      <button class="btn" type="submit" id="bidGo">Open the bid</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="drop" class="drop" hidden><p>Drop the tender PDF to check it</p></div>
+<div id="tip" class="tip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

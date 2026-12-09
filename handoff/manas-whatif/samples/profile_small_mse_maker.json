@@ -1,0 +1,17 @@
+{
+ "name": "Example small MSE maker",
+ "is_mse": true,
+ "is_startup": false,
+ "is_oem": true,
+ "avg_turnover_lakh": 40,
+ "experience_years": 2,
+ "max_similar_qty_one_year": 150,
+ "local_content_pct": 60,
+ "has_bis": false,
+ "udyam_no": "UDYAM-MH-00-0000000",
+ "documents": [
+  "Udyam (MSE) certificate",
+  "Local content certificate (Make in India)",
+  "Bidder Turnover"
+ ]
+}

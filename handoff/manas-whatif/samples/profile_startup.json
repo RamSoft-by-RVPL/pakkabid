@@ -1,0 +1,16 @@
+{
+ "name": "Example startup, 1 year old",
+ "is_mse": false,
+ "is_startup": true,
+ "is_oem": true,
+ "avg_turnover_lakh": 12,
+ "experience_years": 1,
+ "max_similar_qty_one_year": 20,
+ "local_content_pct": 80,
+ "has_bis": false,
+ "dpiit_no": "DIPP000000",
+ "documents": [
+  "DPIIT startup certificate",
+  "Local content certificate (Make in India)"
+ ]
+}

@@ -1,0 +1,7 @@
+pymupdf==1.28.0
+pandas
+reportlab
+pytest
+playwright  # Find on GeM: drives the installed Google Chrome, headless
+numpy  # scanned bids: finds the table lines in the page picture
+# system program for scanned bids: tesseract (apt install tesseract-ocr, or conda-forge tesseract)

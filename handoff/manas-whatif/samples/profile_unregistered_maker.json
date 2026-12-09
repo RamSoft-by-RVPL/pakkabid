@@ -1,0 +1,14 @@
+{
+ "name": "Example small maker, no registrations",
+ "is_mse": false,
+ "is_startup": false,
+ "is_oem": true,
+ "avg_turnover_lakh": 40,
+ "experience_years": 2,
+ "max_similar_qty_one_year": 150,
+ "local_content_pct": 60,
+ "has_bis": false,
+ "documents": [
+  "Bidder Turnover"
+ ]
+}

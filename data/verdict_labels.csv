@@ -1,0 +1,161 @@
+file,profile,check_id,expected_status,page,note
+GEM-2026-B-8152969.pdf,sample_mse_manufacturer,turnover,pass,1,"Asks 0.71 lakh, firm has 40 lakh"
+GEM-2026-B-8152969.pdf,sample_mse_manufacturer,experience,exempt,1,"Asks 3 years, firm has 2; MSE relaxation row says Yes, Complete (clause on p. 3)"
+GEM-2026-B-8152969.pdf,sample_mse_manufacturer,oem_turnover,pass,1,Asks 4 lakh of the OEM; firm is the maker with 40 lakh
+GEM-2026-B-8152969.pdf,sample_mse_manufacturer,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8152969.pdf,sample_mse_manufacturer,past_performance,pass,2,10% of 89 is 9 units; firm supplied 200
+GEM-2026-B-8152969.pdf,sample_mse_manufacturer,local_content,absent,,Not asked in this tender
+GEM-2026-B-8152969.pdf,sample_mse_manufacturer,bis,absent,,Not asked in this tender
+GEM-2026-B-8152969.pdf,sample_mse_manufacturer,VERDICT,eligible_with_exemption,,"Experience waived for an MSE, all else met"
+GEM-2026-B-8152969.pdf,sample_trader,turnover,pass,1,"Asks 0.71 lakh, firm has 40 lakh"
+GEM-2026-B-8152969.pdf,sample_trader,experience,fail,1,Asks 3 years; trader has 2 and its OEM has 2; not an MSE so no relaxation
+GEM-2026-B-8152969.pdf,sample_trader,oem_turnover,pass,1,Asks 4 lakh of the OEM; OEM has 500 lakh
+GEM-2026-B-8152969.pdf,sample_trader,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8152969.pdf,sample_trader,past_performance,pass,2,10% of 89 is 9 units; firm supplied 200
+GEM-2026-B-8152969.pdf,sample_trader,local_content,absent,,Not asked in this tender
+GEM-2026-B-8152969.pdf,sample_trader,bis,absent,,Not asked in this tender
+GEM-2026-B-8152969.pdf,sample_trader,VERDICT,not_eligible,,Fails experience
+GEM-2026-B-8193201.pdf,sample_mse_manufacturer,turnover,pass,1,"Asks 3 lakh, firm has 40 lakh"
+GEM-2026-B-8193201.pdf,sample_mse_manufacturer,experience,exempt,1,"Asks 3 years, firm has 2; MSE relaxation Yes, Complete (clause on p. 3)"
+GEM-2026-B-8193201.pdf,sample_mse_manufacturer,oem_turnover,pass,1,Asks 9 lakh of the OEM; firm is the maker with 40 lakh
+GEM-2026-B-8193201.pdf,sample_mse_manufacturer,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8193201.pdf,sample_mse_manufacturer,past_performance,pass,2,50% of 77 is 39 units; firm supplied 200
+GEM-2026-B-8193201.pdf,sample_mse_manufacturer,local_content,absent,,Not asked in this tender
+GEM-2026-B-8193201.pdf,sample_mse_manufacturer,bis,fail,4,Specification says Bis Required: Yes; the maker holds no BIS licence
+GEM-2026-B-8193201.pdf,sample_mse_manufacturer,VERDICT,not_eligible,,Fails BIS
+GEM-2026-B-8193201.pdf,sample_trader,turnover,pass,1,"Asks 3 lakh, firm has 40 lakh"
+GEM-2026-B-8193201.pdf,sample_trader,experience,fail,1,Asks 3 years; trader has 2 and its OEM has 2; startup relaxation is No and the firm is not an MSE
+GEM-2026-B-8193201.pdf,sample_trader,oem_turnover,pass,1,Asks 9 lakh of the OEM; OEM has 500 lakh
+GEM-2026-B-8193201.pdf,sample_trader,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8193201.pdf,sample_trader,past_performance,pass,2,50% of 77 is 39 units; firm supplied 200
+GEM-2026-B-8193201.pdf,sample_trader,local_content,absent,,Not asked in this tender
+GEM-2026-B-8193201.pdf,sample_trader,bis,review,4,"Bis Required: Yes; a reseller does not hold the licence itself, the maker does, and the profile says nothing about the maker"
+GEM-2026-B-8193201.pdf,sample_trader,VERDICT,not_eligible,,Fails experience
+GEM-2026-B-8287271.pdf,sample_mse_manufacturer,turnover,pass,1,"Asks 0.65 lakh, firm has 40 lakh"
+GEM-2026-B-8287271.pdf,sample_mse_manufacturer,experience,fail,1,"Asks 3 years, firm has 2; MSE relaxation row says No"
+GEM-2026-B-8287271.pdf,sample_mse_manufacturer,oem_turnover,pass,1,Asks 5 lakh of the OEM; firm is the maker with 40 lakh
+GEM-2026-B-8287271.pdf,sample_mse_manufacturer,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8287271.pdf,sample_mse_manufacturer,past_performance,pass,2,40% of 2 is 1 unit; firm supplied 200
+GEM-2026-B-8287271.pdf,sample_mse_manufacturer,local_content,absent,,Not asked in this tender
+GEM-2026-B-8287271.pdf,sample_mse_manufacturer,bis,absent,,Not asked in this tender
+GEM-2026-B-8287271.pdf,sample_mse_manufacturer,VERDICT,not_eligible,,Fails experience
+GEM-2026-B-8287271.pdf,sample_trader,turnover,pass,1,"Asks 0.65 lakh, firm has 40 lakh"
+GEM-2026-B-8287271.pdf,sample_trader,experience,fail,1,Asks 3 years; trader has 2 and its OEM has 2; no relaxation
+GEM-2026-B-8287271.pdf,sample_trader,oem_turnover,pass,1,Asks 5 lakh of the OEM; OEM has 500 lakh
+GEM-2026-B-8287271.pdf,sample_trader,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8287271.pdf,sample_trader,past_performance,pass,2,40% of 2 is 1 unit; firm supplied 200
+GEM-2026-B-8287271.pdf,sample_trader,local_content,absent,,Not asked in this tender
+GEM-2026-B-8287271.pdf,sample_trader,bis,absent,,Not asked in this tender
+GEM-2026-B-8287271.pdf,sample_trader,VERDICT,not_eligible,,Fails experience
+GEM-2026-B-8290414.pdf,sample_mse_manufacturer,turnover,absent,,Not asked in this tender
+GEM-2026-B-8290414.pdf,sample_mse_manufacturer,experience,absent,,Not asked in this tender
+GEM-2026-B-8290414.pdf,sample_mse_manufacturer,oem_turnover,absent,,Not asked in this tender
+GEM-2026-B-8290414.pdf,sample_mse_manufacturer,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8290414.pdf,sample_mse_manufacturer,past_performance,absent,,Not asked in this tender
+GEM-2026-B-8290414.pdf,sample_mse_manufacturer,local_content,absent,,Not asked in this tender
+GEM-2026-B-8290414.pdf,sample_mse_manufacturer,bis,absent,,Not asked in this tender
+GEM-2026-B-8290414.pdf,sample_mse_manufacturer,VERDICT,eligible,,"Bid Details table on p. 1 and 2 states no turnover, experience or past performance condition"
+GEM-2026-B-8290414.pdf,sample_trader,turnover,absent,,Not asked in this tender
+GEM-2026-B-8290414.pdf,sample_trader,experience,absent,,Not asked in this tender
+GEM-2026-B-8290414.pdf,sample_trader,oem_turnover,absent,,Not asked in this tender
+GEM-2026-B-8290414.pdf,sample_trader,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8290414.pdf,sample_trader,past_performance,absent,,Not asked in this tender
+GEM-2026-B-8290414.pdf,sample_trader,local_content,absent,,Not asked in this tender
+GEM-2026-B-8290414.pdf,sample_trader,bis,absent,,Not asked in this tender
+GEM-2026-B-8290414.pdf,sample_trader,VERDICT,eligible,,"Bid Details table on p. 1 and 2 states no turnover, experience or past performance condition"
+GEM-2026-B-8309500.pdf,sample_mse_manufacturer,turnover,pass,1,"Asks 2 lakh, firm has 40 lakh"
+GEM-2026-B-8309500.pdf,sample_mse_manufacturer,experience,pass,1,"Asks 1 year, firm has 2"
+GEM-2026-B-8309500.pdf,sample_mse_manufacturer,oem_turnover,pass,1,Asks 2 lakh of the OEM; firm is the maker with 40 lakh
+GEM-2026-B-8309500.pdf,sample_mse_manufacturer,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8309500.pdf,sample_mse_manufacturer,past_performance,fail,2,50% of 8910 is 4455 units; the maker supplied 200 and no relaxation covers this
+GEM-2026-B-8309500.pdf,sample_mse_manufacturer,local_content,absent,,Not asked in this tender
+GEM-2026-B-8309500.pdf,sample_mse_manufacturer,bis,absent,,Not asked in this tender
+GEM-2026-B-8309500.pdf,sample_mse_manufacturer,VERDICT,not_eligible,,Fails past performance
+GEM-2026-B-8309500.pdf,sample_trader,turnover,pass,1,"Asks 2 lakh, firm has 40 lakh"
+GEM-2026-B-8309500.pdf,sample_trader,experience,pass,1,"Asks 1 year, firm has 2"
+GEM-2026-B-8309500.pdf,sample_trader,oem_turnover,pass,1,Asks 2 lakh of the OEM; OEM has 500 lakh
+GEM-2026-B-8309500.pdf,sample_trader,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8309500.pdf,sample_trader,past_performance,review,2,"50% of 8910 is 4455 units; trader supplied 200, but the clause (p. 4) also counts its OEM and the profile does not give the OEM quantity"
+GEM-2026-B-8309500.pdf,sample_trader,local_content,absent,,Not asked in this tender
+GEM-2026-B-8309500.pdf,sample_trader,bis,absent,,Not asked in this tender
+GEM-2026-B-8309500.pdf,sample_trader,VERDICT,needs_review,,Past performance depends on the OEM record
+GEM-2026-B-8325715.pdf,sample_mse_manufacturer,turnover,pass,1,"Asks 2 lakh, firm has 40 lakh"
+GEM-2026-B-8325715.pdf,sample_mse_manufacturer,experience,fail,1,"Asks 3 years, firm has 2; MSE relaxation row says No"
+GEM-2026-B-8325715.pdf,sample_mse_manufacturer,oem_turnover,pass,1,Asks 2 lakh of the OEM; firm is the maker with 40 lakh
+GEM-2026-B-8325715.pdf,sample_mse_manufacturer,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8325715.pdf,sample_mse_manufacturer,past_performance,pass,2,30% of 211 is 64 units; firm supplied 200
+GEM-2026-B-8325715.pdf,sample_mse_manufacturer,local_content,absent,,Not asked in this tender
+GEM-2026-B-8325715.pdf,sample_mse_manufacturer,bis,absent,,Not asked in this tender
+GEM-2026-B-8325715.pdf,sample_mse_manufacturer,VERDICT,not_eligible,,Fails experience
+GEM-2026-B-8325715.pdf,sample_trader,turnover,pass,1,"Asks 2 lakh, firm has 40 lakh"
+GEM-2026-B-8325715.pdf,sample_trader,experience,fail,1,Asks 3 years; trader has 2 and its OEM has 2; no relaxation
+GEM-2026-B-8325715.pdf,sample_trader,oem_turnover,pass,1,Asks 2 lakh of the OEM; OEM has 500 lakh
+GEM-2026-B-8325715.pdf,sample_trader,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8325715.pdf,sample_trader,past_performance,pass,2,30% of 211 is 64 units; firm supplied 200
+GEM-2026-B-8325715.pdf,sample_trader,local_content,absent,,Not asked in this tender
+GEM-2026-B-8325715.pdf,sample_trader,bis,absent,,Not asked in this tender
+GEM-2026-B-8325715.pdf,sample_trader,VERDICT,not_eligible,,Fails experience
+GEM-2026-B-8325943.pdf,sample_mse_manufacturer,turnover,pass,1,"Asks 10 lakh, firm has 40 lakh"
+GEM-2026-B-8325943.pdf,sample_mse_manufacturer,experience,fail,1,"Asks 3 years, firm has 2; MSE relaxation row says No"
+GEM-2026-B-8325943.pdf,sample_mse_manufacturer,oem_turnover,pass,1,Asks 20 lakh of the OEM; firm is the maker with 40 lakh
+GEM-2026-B-8325943.pdf,sample_mse_manufacturer,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8325943.pdf,sample_mse_manufacturer,past_performance,pass,2,80% of 182 is 146 units; firm supplied 200
+GEM-2026-B-8325943.pdf,sample_mse_manufacturer,local_content,absent,,Not asked in this tender
+GEM-2026-B-8325943.pdf,sample_mse_manufacturer,bis,absent,,Not asked in this tender
+GEM-2026-B-8325943.pdf,sample_mse_manufacturer,VERDICT,not_eligible,,Fails experience
+GEM-2026-B-8325943.pdf,sample_trader,turnover,pass,1,"Asks 10 lakh, firm has 40 lakh"
+GEM-2026-B-8325943.pdf,sample_trader,experience,fail,1,Asks 3 years; trader has 2 and its OEM has 2; no relaxation
+GEM-2026-B-8325943.pdf,sample_trader,oem_turnover,pass,1,Asks 20 lakh of the OEM; OEM has 500 lakh
+GEM-2026-B-8325943.pdf,sample_trader,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8325943.pdf,sample_trader,past_performance,pass,2,80% of 182 is 146 units; firm supplied 200
+GEM-2026-B-8325943.pdf,sample_trader,local_content,absent,,Not asked in this tender
+GEM-2026-B-8325943.pdf,sample_trader,bis,absent,,Not asked in this tender
+GEM-2026-B-8325943.pdf,sample_trader,VERDICT,not_eligible,,Fails experience
+GEM-2026-B-8328143.pdf,sample_mse_manufacturer,turnover,absent,,Not asked in this tender
+GEM-2026-B-8328143.pdf,sample_mse_manufacturer,experience,pass,1,"Asks 2 years, firm has 2"
+GEM-2026-B-8328143.pdf,sample_mse_manufacturer,oem_turnover,absent,,Not asked in this tender
+GEM-2026-B-8328143.pdf,sample_mse_manufacturer,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8328143.pdf,sample_mse_manufacturer,past_performance,fail,2,20% of 2500 is 500 units; the maker supplied 200 and no relaxation covers this
+GEM-2026-B-8328143.pdf,sample_mse_manufacturer,local_content,absent,,Not asked in this tender
+GEM-2026-B-8328143.pdf,sample_mse_manufacturer,bis,absent,,Not asked in this tender
+GEM-2026-B-8328143.pdf,sample_mse_manufacturer,VERDICT,not_eligible,,Fails past performance
+GEM-2026-B-8328143.pdf,sample_trader,turnover,absent,,Not asked in this tender
+GEM-2026-B-8328143.pdf,sample_trader,experience,pass,1,"Asks 2 years, firm has 2"
+GEM-2026-B-8328143.pdf,sample_trader,oem_turnover,absent,,Not asked in this tender
+GEM-2026-B-8328143.pdf,sample_trader,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8328143.pdf,sample_trader,past_performance,review,2,"20% of 2500 is 500 units; trader supplied 200, but the clause (p. 3) also counts its OEM and the profile does not give the OEM quantity"
+GEM-2026-B-8328143.pdf,sample_trader,local_content,absent,,Not asked in this tender
+GEM-2026-B-8328143.pdf,sample_trader,bis,absent,,Not asked in this tender
+GEM-2026-B-8328143.pdf,sample_trader,VERDICT,needs_review,,Past performance depends on the OEM record
+GEM-2026-B-8333655.pdf,sample_mse_manufacturer,turnover,pass,1,"Asks 1.5 lakh, firm has 40 lakh"
+GEM-2026-B-8333655.pdf,sample_mse_manufacturer,experience,exempt,1,"Asks 3 years, firm has 2; MSE relaxation Yes, Complete (clause on p. 3)"
+GEM-2026-B-8333655.pdf,sample_mse_manufacturer,oem_turnover,pass,1,Asks 12 lakh of the OEM; firm is the maker with 40 lakh
+GEM-2026-B-8333655.pdf,sample_mse_manufacturer,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8333655.pdf,sample_mse_manufacturer,past_performance,pass,2,50% of 1 is 1 unit; firm supplied 200
+GEM-2026-B-8333655.pdf,sample_mse_manufacturer,local_content,absent,,Not asked in this tender
+GEM-2026-B-8333655.pdf,sample_mse_manufacturer,bis,absent,,Not asked in this tender
+GEM-2026-B-8333655.pdf,sample_mse_manufacturer,VERDICT,eligible_with_exemption,,"Experience waived for an MSE, all else met"
+GEM-2026-B-8333655.pdf,sample_trader,turnover,pass,1,"Asks 1.5 lakh, firm has 40 lakh"
+GEM-2026-B-8333655.pdf,sample_trader,experience,fail,1,Asks 3 years; trader has 2 and its OEM has 2; not an MSE or startup so no relaxation
+GEM-2026-B-8333655.pdf,sample_trader,oem_turnover,pass,1,Asks 12 lakh of the OEM; OEM has 500 lakh
+GEM-2026-B-8333655.pdf,sample_trader,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8333655.pdf,sample_trader,past_performance,pass,2,50% of 1 is 1 unit; firm supplied 200
+GEM-2026-B-8333655.pdf,sample_trader,local_content,absent,,Not asked in this tender
+GEM-2026-B-8333655.pdf,sample_trader,bis,absent,,Not asked in this tender
+GEM-2026-B-8333655.pdf,sample_trader,VERDICT,not_eligible,,Fails experience
+GEM-2026-B-8338621.pdf,sample_mse_manufacturer,turnover,pass,1,"Asks 20 lakh, firm has 40 lakh"
+GEM-2026-B-8338621.pdf,sample_mse_manufacturer,experience,absent,,Not asked in this tender
+GEM-2026-B-8338621.pdf,sample_mse_manufacturer,oem_turnover,fail,1,Asks 160 lakh of the OEM; firm is the maker with 40 lakh; MSE relaxation row says No
+GEM-2026-B-8338621.pdf,sample_mse_manufacturer,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8338621.pdf,sample_mse_manufacturer,past_performance,absent,,Not asked in this tender
+GEM-2026-B-8338621.pdf,sample_mse_manufacturer,local_content,review,3,"Reserved for Class 1 local suppliers, 100% local content (p. 4); firm has 60% but the clause lets eligible MSEs take part, so the buyer decides"
+GEM-2026-B-8338621.pdf,sample_mse_manufacturer,bis,absent,,Not asked in this tender
+GEM-2026-B-8338621.pdf,sample_mse_manufacturer,VERDICT,not_eligible,,Fails OEM turnover
+GEM-2026-B-8338621.pdf,sample_trader,turnover,pass,1,"Asks 20 lakh, firm has 40 lakh"
+GEM-2026-B-8338621.pdf,sample_trader,experience,absent,,Not asked in this tender
+GEM-2026-B-8338621.pdf,sample_trader,oem_turnover,pass,1,Asks 160 lakh of the OEM; OEM has 500 lakh
+GEM-2026-B-8338621.pdf,sample_trader,oem_experience,absent,,No separate OEM experience condition; the experience clause counts the bidder or its OEM
+GEM-2026-B-8338621.pdf,sample_trader,past_performance,absent,,Not asked in this tender
+GEM-2026-B-8338621.pdf,sample_trader,local_content,fail,3,"Reserved for Class 1 local suppliers, 100% local content (p. 4); firm has 60% and is not an MSE"
+GEM-2026-B-8338621.pdf,sample_trader,bis,absent,,Not asked in this tender
+GEM-2026-B-8338621.pdf,sample_trader,VERDICT,not_eligible,,Fails local content; the bid is also reserved for MSEs (p. 3)

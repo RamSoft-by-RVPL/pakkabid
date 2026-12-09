@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option C: deadline board</title>
+<style>
+@font-face { font-family: "Doto"; src: url("fonts/doto.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Chivo Mono"; src: url("fonts/chivo-mono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --bg: #0a0b0d; --panel: #111316; --line: #23262b; --text: #e9e6dc; --dim: #8b8f96; --amber: #ffb224; --go: #46e08a; --wv: #5cc8ff; --no: #ff5d4f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 "Chivo Mono", ui-monospace, monospace; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+h1, h2, p { margin: 0; font-weight: 400; }
+.dot { font-family: "Doto", monospace; font-weight: 900; letter-spacing: 0.02em; }
+.top { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; padding: 26px 34px 20px; border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 15px; color: var(--dim); display: flex; align-items: center; gap: 10px; }
+.top h1 b { color: var(--text); font-weight: 600; }
+.big { font-size: 64px; line-height: 0.95; color: var(--amber); margin-top: 10px; }
+.big small { font-size: 26px; color: var(--text); margin-left: 14px; }
+.right { text-align: right; display: grid; gap: 12px; justify-items: end; }
+.clock { font-size: 26px; color: var(--text); }
+.tabs { display: flex; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.tabs span { padding: 8px 14px; color: var(--dim); border-right: 1px solid var(--line); }
+.tabs span:last-child { border: 0; }
+.tabs .on { background: var(--text); color: var(--bg); font-weight: 600; }
+.cta { border: 1px solid var(--amber); color: var(--amber); padding: 8px 14px; border-radius: 8px; font-weight: 600; }
+.row-r { display: flex; gap: 10px; align-items: center; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 400; font-size: 12.5px; color: var(--dim); padding: 12px 10px 10px; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { padding-left: 34px; }
+th:last-child, td:last-child { padding-right: 34px; }
+td { padding: 0 10px; height: 46px; border-bottom: 1px solid #191b1f; white-space: nowrap; }
+tr:nth-child(even) td { background: #0d0f11; }
+td.left { font-family: "Doto"; font-weight: 900; font-size: 24px; color: var(--amber); width: 150px; }
+td.left.hot { color: var(--no); }
+td.date { color: var(--dim); width: 150px; }
+td.item { max-width: 0; width: 38%; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+td.buyer { max-width: 0; width: 24%; overflow: hidden; text-overflow: ellipsis; color: var(--dim); }
+td.worth { text-align: right; color: var(--text); width: 110px; }
+td.st { width: 260px; font-weight: 600; }
+.lamp { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 10px; background: currentColor; }
+.eligible { color: var(--go); } .eligible_with_exemption { color: var(--wv); } .needs_review { color: var(--amber); }
+.not_eligible { color: #6c7078; font-weight: 400; }
+.not_eligible .lamp { background: none; border: 1.5px solid #4a4e55; }
+tr.no td.item, tr.no td.left, tr.no td.worth { color: #5f636b; }
+tr.sel td { background: #1b1a12 !important; }
+
+.ticket { width: 1080px; margin: 40px auto; display: grid; grid-template-columns: 1fr 330px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; position: relative; }
+.ticket::before, .ticket::after { content: ""; position: absolute; right: 318px; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); }
+.ticket::before { top: -13px; } .ticket::after { bottom: -13px; }
+.main { padding: 30px 34px; border-right: 2px dashed #2c3036; }
+.stub { padding: 30px 30px; display: grid; gap: 22px; align-content: start; }
+.lbl { font-size: 12.5px; color: var(--dim); }
+.verdict { font-size: 44px; line-height: 1; color: var(--no); margin: 6px 0 16px; }
+.main h2 { font-size: 22px; font-weight: 600; font-family: "Chivo Mono"; }
+.main .by { color: var(--dim); margin-top: 4px; }
+.gates { margin-top: 24px; border-top: 1px solid var(--line); }
+.gate { display: grid; grid-template-columns: 22px 190px 1fr auto; gap: 10px; align-items: center; height: 46px; border-bottom: 1px solid var(--line); }
+.gate .lamp { margin: 0; }
+.gate.pass { color: var(--go); } .gate.fail { color: var(--no); }
+.gate b { color: var(--text); font-weight: 500; }
+.gate span { color: var(--dim); }
+.gate.fail span { color: var(--text); }
+.gate a { color: var(--dim); text-decoration: underline; text-underline-offset: 4px; }
+.stub .n { font-size: 46px; line-height: 1; color: var(--amber); margin-top: 6px; }
+.stub .n small { font-size: 20px; color: var(--text); margin-left: 8px; }
+.stub p { color: var(--text); margin-top: 6px; }
+.page { width: 1080px; margin: 0 auto; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; position: relative; height: 250px; background: #fff; }
+.page img { width: 100%; display: block; }
+.page .hl { position: absolute; background: #ffb224; opacity: 0.5; mix-blend-mode: multiply; border-radius: 3px; }
+.cap { width: 1080px; margin: -16px auto 12px; color: var(--dim); }
+.back { display: block; width: 1080px; margin: 26px auto -16px; color: var(--dim); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="data.js"></script>
+<script>
+const LABEL = { eligible: 'OPEN TO YOU', eligible_with_exemption: 'OPEN ON A WAIVER', needs_review: 'CHECK FIRST', not_eligible: 'CLOSED TO YOU' };
+const left = (w) => `${String(w.days).padStart(2, '0')}D ${String(w.hours).padStart(2, '0')}H`;
+TBA.then(async ({ profile, pf, checks, demo }) => {
+  const app = document.querySelector('#app');
+  const v = pf.verdicts, open = (v.eligible || 0) + (v.eligible_with_exemption || 0);
+  if (location.hash === '#tender') {
+    const f = demo.parsed.fields, w = when(f.end_date), r = demo.result;
+    const ks = r.checks.filter((c) => c.id !== 'deadline');
+    app.innerHTML = `<span class="back">Back to the board</span>
+      <div class="ticket">
+        <div class="main">
+          <div class="lbl">${esc(demo.parsed.bid_no)}</div>
+          <div class="dot verdict">NOT CLEARED TO BID</div>
+          <h2>${esc(f.item_category)}</h2>
+          <p class="by">${esc(f.organisation)}, ${esc(f.ministry)}. ${f.quantity} units, worth about ${inr(f.estimated_value)}</p>
+          <div class="gates">${ks.map((c) => `<div class="gate ${c.status}"><i class="lamp"></i><b>${esc(c.name)}</b><span>${/\d/.test(c.required) && /\d/.test(c.company) ? `asks ${esc(c.required)}, you have ${esc(c.company)}` : (c.status === 'fail' ? 'licence not held' : 'met')}</span><a>p. ${c.page}</a></div>`).join('')}</div>
+        </div>
+        <div class="stub">
+          <div><div class="lbl">Closes in</div><div class="dot n">${left(w)}</div><p>${w.dow} ${w.date}, ${w.time}</p></div>
+          <div><div class="lbl">Stopped at</div><div class="dot n">${ks.filter((c) => c.status === 'fail').length}<small>of ${ks.length} gates</small></div></div>
+          <div><div class="lbl">Documents to arrange</div><div class="dot n">${r.documents.filter((d) => d.status === 'missing').length}<small>of ${r.documents.length}</small></div></div>
+        </div>
+      </div>
+      <p class="cap">Where the tender says it, page ${ks.find((c) => c.status === 'fail').page} of ${demo.parsed.pages}</p><div class="page"><img src="/page/${DEMO}/${ks.find((c) => c.status === 'fail').page}.png"></div>`;
+    const first = ks.find((c) => c.status === 'fail');
+    const { rects } = await post('/api/locate', { file: DEMO, page: first.page, clause: first.clause });
+    const pg = document.querySelector('.page'), img = pg.querySelector('img');
+    const place = () => {
+      const top = Math.max(0, Math.min(...rects.map((q) => q[1])) * img.offsetHeight - 110);
+      img.style.marginTop = `-${top}px`;
+      pg.insertAdjacentHTML('beforeend', rects.map(([x0, y0, x1, y1]) => `<i class="hl" style="left:${x0 * 100}%;top:${y0 * img.offsetHeight - top}px;width:${(x1 - x0) * 100}%;height:${(y1 - y0) * img.offsetHeight}px"></i>`).join(''));
+      document.body.dataset.ready = '1';
+    };
+    img.complete ? place() : img.addEventListener('load', place);
+    return;
+  }
+  const rows = [...pf.rows].sort((a, b) => a.end_date.localeCompare(b.end_date));
+  const now = new Date();
+  app.innerHTML = `
+    <div class="top">
+      <div><h1><b>Tender Bid Agent</b> live GeM goods tenders, for ${esc(profile.name)}</h1><div class="dot big">${open} OPEN<small>OF ${pf.n} CLOSING</small></div></div>
+      <div class="right"><div class="dot clock">${now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }).toUpperCase()} ${now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false })}</div>
+        <div class="row-r"><div class="tabs"><span class="on">All ${pf.n}</span><span>Open ${open}</span><span>Check ${v.needs_review || 0}</span></div><span class="cta">Check a tender PDF</span></div></div>
+    </div>
+    <table><thead><tr><th>Closes in</th><th>Date</th><th>Tender</th><th>Buyer</th><th style="text-align:right">Worth</th><th>Status</th></tr></thead>
+    <tbody>${rows.map((r) => { const w = when(r.end_date); const why = r.verdict === 'not_eligible' ? ` · ${r.failed[0].toUpperCase()}` : r.verdict === 'needs_review' ? '' : r.missing_docs ? ` · ${r.missing_docs} DOCS` : ' · READY';
+      return `<tr class="${r.verdict === 'not_eligible' ? 'no' : ''}"><td class="left${w.days < 2 && r.verdict !== 'not_eligible' ? ' hot' : ''}">${left(w)}</td><td class="date">${w.dow} ${w.date} ${w.time}</td><td class="item">${esc(r.item)}</td><td class="buyer">${esc(r.buyer)}</td><td class="worth">${inr(r.estimated_value, true)}</td><td class="st ${r.verdict}"><i class="lamp"></i>${LABEL[r.verdict]}${why}</td></tr>`; }).join('')}</tbody></table>`;
+  document.body.dataset.ready = '1';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+*.bak
+*.part
+.impeccable/
+
+# made at run time
+app/cache/
+app/packs/
+app/uploads/
+app/server.log
+out/
+
+# large or duplicated working files
+handoff/demo/rehearsal/
+handoff/**/_scratch/
+handoff/*.zip
+handoff/manas-whatif 2/
+
+# accounts made in the app (password hashes, sessions)
+app/accounts.json
+app/accounts.tmp
+
+# Find on GeM: fetched bid PDFs and saved searches
+data/gem_live/
+data/gem_runs/
+
+# my QA scratch folder (logs, screenshots, backups of live data)
+.qa/

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option B: closing-day planner</title>
+<style>
+@font-face { font-family: "Red Hat Display"; src: url("fonts/redhat-display.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Red Hat Text"; src: url("fonts/redhat-text.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+:root { --bg: #eef1f6; --card: #fff; --ink: #0f172a; --ink-2: #475569; --muted: #8391a5; --line: #e3e8ef; --go: #0e9f6e; --go-bg: #def7ec; --wv: #2563eb; --wv-bg: #e0eaff; --rv: #b45309; --rv-bg: #fdf0c8; --no: #e02d3c; --no-bg: #fde8e8; --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 28px rgba(15, 23, 42, 0.06); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14.5px/1.45 "Red Hat Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3, .num { font-family: "Red Hat Display", sans-serif; }
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 16px 32px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 800 17px "Red Hat Display"; letter-spacing: -0.01em; }
+.logo { width: 30px; height: 30px; border-radius: 9px; background: var(--go); color: #fff; display: grid; place-items: center; }
+.logo svg { width: 18px; height: 18px; }
+.tabs { display: flex; gap: 4px; background: #e2e7ef; padding: 4px; border-radius: 12px; font-weight: 600; color: var(--ink-2); }
+.tabs span { padding: 7px 16px; border-radius: 9px; }
+.tabs .on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1); }
+.bar-r { display: flex; gap: 10px; align-items: center; }
+.who { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.who i { width: 30px; height: 30px; border-radius: 50%; background: #1e293b; color: #fff; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 700; }
+.cta { background: var(--ink); color: #fff; font-weight: 700; padding: 9px 16px; border-radius: 11px; }
+.wrap { padding: 8px 32px 60px; max-width: 1440px; margin: 0 auto; }
+.card { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 24px 26px; }
+.hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+.lead { display: grid; grid-template-columns: 150px 1fr; gap: 26px; align-items: center; }
+.donut { position: relative; width: 150px; height: 150px; }
+.donut svg { width: 150px; height: 150px; transform: rotate(-90deg); }
+.donut .num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-weight: 800; font-size: 42px; line-height: 1; letter-spacing: -0.03em; }
+.donut .num small { display: block; font: 600 12.5px "Red Hat Text"; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
+.lead h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; }
+.lead h1 em { font-style: normal; color: var(--go); }
+.lead p { color: var(--ink-2); margin-top: 8px; max-width: 46ch; }
+.facts { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.fact { display: flex; align-items: center; gap: 8px; background: #f4f6fa; border-radius: 12px; padding: 8px 12px 8px 8px; font-weight: 600; font-size: 13.5px; }
+.fact b { font: 800 14px "Red Hat Display"; padding: 4px 8px; border-radius: 8px; }
+.fact.g b { background: var(--go-bg); color: #046c4e; }
+.fact.b b { background: var(--wv-bg); color: var(--wv); }
+.fact.r b { background: var(--no-bg); color: var(--no); }
+.next h2, .cal-head h2 { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+.next .n { display: grid; grid-template-columns: 46px 1fr auto; gap: 14px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); }
+.next .n:first-of-type { border-top: 0; margin-top: 6px; }
+.tile { width: 46px; height: 48px; border-radius: 12px; background: #f1f4f9; display: grid; place-content: center; text-align: center; font: 800 18px/1 "Red Hat Display"; }
+.tile small { display: block; font: 700 10.5px "Red Hat Text"; color: var(--no); margin-top: 3px; }
+.n b { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 330px; }
+.n span { color: var(--muted); font-size: 13px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; font-size: 12px; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+.chip.eligible { background: var(--go-bg); color: #046c4e; }
+.chip.eligible_with_exemption { background: var(--wv-bg); color: var(--wv); }
+.chip.needs_review { background: var(--rv-bg); color: var(--rv); }
+.chip.plain { background: #f1f4f9; color: var(--ink-2); }
+.cal-head { display: flex; justify-content: space-between; align-items: center; margin: 28px 4px 12px; }
+.cal-head p { color: var(--ink-2); }
+.cal { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.day { background: #e4e9f1; border-radius: 18px; padding: 12px 10px 10px; }
+.day-h { display: flex; justify-content: space-between; align-items: baseline; padding: 2px 6px 10px; }
+.day-h b { font: 800 16px "Red Hat Display"; }
+.day-h span { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.day-h .hot { color: var(--no); }
+.t { background: #fff; border-radius: 13px; padding: 12px 13px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
+.t b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 700; font-size: 13.5px; line-height: 1.3; }
+.t > span { display: block; color: var(--muted); font-size: 12.5px; margin: 3px 0 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t .row { display: flex; gap: 5px; flex-wrap: wrap; }
+.skip { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 12.5px; font-weight: 600; padding: 6px 6px 2px; }
+.skip i { display: flex; gap: 3px; }
+.skip i u { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid #9aa6b8; }
+
+.two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; }
+.back { display: inline-block; color: var(--ink-2); font-weight: 600; margin: 4px 4px 14px; }
+.verdict { margin: -24px -26px 20px; padding: 26px; border-radius: 20px 20px 0 0; background: var(--no-bg); display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center; }
+.verdict .ic { width: 52px; height: 52px; border-radius: 16px; background: var(--no); color: #fff; display: grid; place-items: center; }
+.verdict .ic svg { width: 26px; height: 26px; }
+.verdict h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.025em; }
+.verdict p { color: #7a2731; font-weight: 500; margin-top: 2px; }
+.seg { display: flex; gap: 5px; margin: 4px 0 8px; }
+.seg i { flex: 1; height: 10px; border-radius: 5px; }
+.seg .pass { background: var(--go); } .seg .fail { background: var(--no); } .seg .exempt { background: var(--wv); } .seg .review { background: #e8a100; }
+.segcap { color: var(--ink-2); font-weight: 600; margin-bottom: 10px; }
+.k { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.k b { font-weight: 700; }
+.k span { display: block; color: var(--ink-2); font-size: 13.5px; }
+.k a { color: var(--muted); font-weight: 600; font-size: 13px; }
+.st { font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+.st.pass { background: var(--go-bg); color: #046c4e; } .st.fail { background: var(--no-bg); color: var(--no); }
+.side { display: grid; gap: 18px; }
+.side h3 { font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+.count { display: flex; align-items: baseline; gap: 10px; }
+.count .num { font-weight: 800; font-size: 40px; letter-spacing: -0.03em; line-height: 1; }
+.count span { color: var(--ink-2); font-weight: 600; }
+.prog { height: 10px; border-radius: 5px; background: #e9edf3; overflow: hidden; margin: 6px 0 12px; }
+.prog i { display: block; height: 100%; background: var(--go); border-radius: 5px; }
+.doc { display: flex; gap: 10px; align-items: center; padding: 6px 0; font-weight: 500; }
+.doc u { width: 18px; height: 18px; border-radius: 6px; border: 2px solid #c5cedb; flex: none; }
+.doc.have u { background: var(--go); border-color: var(--go); }
+.page { border-radius: 12px; overflow: hidden; position: relative; height: 190px; border: 1px solid var(--line); }
+.page img { width: 100%; display: block; }
+.page .hl { position: absolute; background: #ffd500; opacity: 0.45; mix-blend-mode: multiply; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="brand"><span class="logo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.500l3 3 6-7"/></svg></span>Tender Bid Agent</div>
+  <div class="tabs"><span class="on">This week</span><span>All tenders</span><span>Patterns</span></div>
+  <div class="bar-r"><span class="who"><i>SM</i><span id="who"></span></span><span class="cta">Check a tender PDF</span></div>
+</div>
+<div class="wrap" id="app"></div>
+<script src="data.js"></script>
+<script>
+const LABEL = { eligible: 'Can bid', eligible_with_exemption: 'Waiver', needs_review: 'Check first' };
+TBA.then(async ({ profile, pf, rows, demo }) => {
+  document.querySelector('#who').textContent = profile.name.replace(' (fictional)', '');
+  const app = document.querySelector('#app');
+  const v = pf.verdicts, open = (v.eligible || 0) + (v.eligible_with_exemption || 0);
+  if (location.hash === '#tender') {
+    const f = demo.parsed.fields, w = when(f.end_date), r = demo.result;
+    const ks = r.checks.filter((c) => c.id !== 'deadline'), met = ks.filter((c) => c.status !== 'fail').length;
+    const first = ks.find((c) => c.status === 'fail');
+    const have = r.documents.filter((d) => d.status === 'have').length;
+    app.innerHTML = `<span class="back">Back to this week</span>
+      <div class="two">
+        <div class="card">
+          <div class="verdict"><span class="ic">${ICON.fail}</span><div><h1>You cannot bid on this one</h1><p>${esc(f.item_category)}, ${esc(f.organisation)}</p></div></div>
+          <div class="seg">${ks.map((c) => `<i class="${c.status}"></i>`).join('')}</div>
+          <p class="segcap">${met} of ${ks.length} conditions met. ${ks.length - met} stop the bid.</p>
+          ${ks.map((c) => `<div class="k"><div><b>${esc(c.name)}</b><span>${/\d/.test(c.required) && /\d/.test(c.company) ? `Asks ${esc(c.required)}, you have ${esc(c.company)}` : esc(c.reason)}</span></div><a>p. ${c.page}</a><span class="st ${c.status}">${c.status === 'fail' ? 'Not met' : 'Met'}</span></div>`).join('')}
+        </div>
+        <div class="side">
+          <div class="card"><h3>Closes</h3><div class="count"><span class="num">${w.days + 1} days</span><span>${w.dow} ${w.date}, ${w.time}</span></div></div>
+          <div class="card"><h3>Documents</h3><div class="count"><span class="num">${have} of ${r.documents.length}</span><span>in hand</span></div><div class="prog"><i style="width:${(have / r.documents.length) * 100}%"></i></div>
+            ${r.documents.slice(0, 5).map((d) => `<div class="doc ${d.status}"><u></u>${esc(d.name)}</div>`).join('')}</div>
+          <div class="card"><h3>Where the tender says it, page ${first.page}</h3><div class="page"><img src="/page/${DEMO}/${first.page}.png"></div></div>
+        </div>
+      </div>`;
+    const { rects } = await post('/api/locate', { file: DEMO, page: first.page, clause: first.clause });
+    const pg = document.querySelector('.page'), img = pg.querySelector('img');
+    const place = () => {
+      const top = Math.max(0, Math.min(...rects.map((q) => q[1])) * img.offsetHeight - 80);
+      img.style.marginTop = `-${top}px`;
+      pg.insertAdjacentHTML('beforeend', rects.map(([x0, y0, x1, y1]) => `<i class="hl" style="left:${x0 * 100}%;top:${y0 * img.offsetHeight - top}px;width:${(x1 - x0) * 100}%;height:${(y1 - y0) * img.offsetHeight}px"></i>`).join(''));
+      document.body.dataset.ready = '1';
+    };
+    img.complete ? place() : img.addEventListener('load', place);
+    return;
+  }
+  const C = 2 * Math.PI * 62;
+  let off = 0;
+  const arc = (n, colour) => { const len = (n / pf.n) * C; const s = `<circle cx="75" cy="75" r="62" fill="none" stroke="${colour}" stroke-width="16" stroke-dasharray="${Math.max(0, len - 3)} ${C}" stroke-dashoffset="${-off}" stroke-linecap="butt"/>`; off += len; return s; };
+  const can = rows.filter((r) => r.verdict !== 'not_eligible').sort((a, b) => a.end_date.localeCompare(b.end_date));
+  const days = [...new Set(pf.rows.map((r) => r.end_date.slice(0, 10)))].sort();
+  const cols = days.slice(0, 5).map((k) => ({ k, rows: pf.rows.filter((r) => r.end_date.slice(0, 10) === k) }));
+  if (days.length > 5) cols.push({ k: 'later', rows: pf.rows.filter((r) => r.end_date.slice(0, 10) > days[4]) });
+  const top = pf.fail_reasons[0];
+  app.innerHTML = `
+    <div class="hero">
+      <div class="card lead">
+        <div class="donut"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#e9edf3" stroke-width="16"/>${arc(v.eligible || 0, '#0e9f6e')}${arc(v.eligible_with_exemption || 0, '#2563eb')}${arc(v.needs_review || 0, '#e8a100')}</svg><div class="num">${open}<small>of ${pf.n}</small></div></div>
+        <div><h1><em>${open} tenders</em> you can bid on right now</h1><p>Every live tender was read against your profile, clause by clause. Start with the ones that close first.</p>
+          <div class="facts"><span class="fact g"><b>${inr(pf.exempt_emd_rupees)}</b>deposit waived for you</span><span class="fact b"><b>${pf.opened_by_status}</b>opened by MSE status</span><span class="fact r"><b>${top.count}</b>lost to ${top.name.toLowerCase()}</span></div></div>
+      </div>
+      <div class="card next"><h2>Closing first</h2>
+        ${can.slice(0, 3).map((r) => { const w = when(r.end_date); return `<div class="n"><span class="tile">${w.d.getDate()}<small>${w.days < 1 ? 'tomorrow' : `${w.days + 1} days`}</small></span><div><b>${esc(r.item)}</b><span>${esc(r.buyer)}</span></div><span class="chip plain">${r.missing_docs} ${r.missing_docs === 1 ? 'doc' : 'docs'} to get</span></div>`; }).join('')}
+      </div>
+    </div>
+    <div class="cal-head"><h2>Closing calendar</h2><p>Tenders you can bid on, by the day they close</p></div>
+    <div class="cal">${cols.map((c) => {
+      const w = c.k === 'later' ? null : when(c.rows[0].end_date);
+      const mine = c.rows.filter((r) => r.verdict !== 'not_eligible').sort((a, b) => ORDER.indexOf(a.verdict) - ORDER.indexOf(b.verdict));
+      const skip = c.rows.length - mine.length;
+      return `<div class="day"><div class="day-h"><b>${w ? `${w.dow} ${w.date}` : 'Later'}</b><span class="${w && w.days < 2 ? 'hot' : ''}">${w ? (w.days < 1 ? 'tomorrow' : `in ${w.days + 1} days`) : ''}</span></div>
+        ${mine.slice(0, 4).map((r) => `<div class="t"><b>${esc(r.item)}</b><span>${esc(r.buyer)}</span><div class="row"><span class="chip ${r.verdict}">${LABEL[r.verdict]}</span><span class="chip plain">${r.missing_docs ? `${r.missing_docs} ${r.missing_docs === 1 ? 'doc' : 'docs'}` : 'ready'}</span>${inr(r.estimated_value, true) ? `<span class="chip plain">${inr(r.estimated_value, true)}</span>` : ''}</div></div>`).join('')}
+        ${mine.length > 4 ? `<div class="skip">${mine.length - 4} more you can bid on</div>` : ''}
+        ${skip ? `<div class="skip"><i>${'<u></u>'.repeat(Math.min(skip, 8))}</i>${skip} you cannot bid on</div>` : ''}</div>`;
+    }).join('')}</div>`;
+  document.body.dataset.ready = '1';
+});
+</script>
+</body>
+</html>

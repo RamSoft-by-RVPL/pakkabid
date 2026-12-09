@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PakkaBid: Know before you bid</title>
+<meta name="description" content="PakkaBid: Know before you bid. GeM tender eligibility checks, with the clause behind every answer.">
+<link rel="icon" type="image/svg+xml" href="/static/img/brand/icon.svg">
+<link rel="apple-touch-icon" href="/static/img/brand/icon-512.png">
+<link rel="preload" href="/static/fonts/plex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/present.css">
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 title -->
+<section class="slide white" data-sec="GeM tender eligibility">
+  <div class="body">
+    <div class="s1">
+      <div>
+        <div class="eyebrow">GeM tender eligibility &nbsp;/&nbsp; IIM Mumbai BUILDATHON, 6 Dec 2026</div>
+        <h1><img src="/static/img/brand/logo.svg" alt="PakkaBid"></h1>
+        <div class="tagline">Know before you bid</div>
+        <p class="q">Can my firm bid on this GeM tender? <em>The answer, with the clause behind it.</em></p>
+        <div class="team">
+          <img src="/static/img/iim-mumbai.png" alt="IIM Mumbai">
+          <div class="who">Harsh Bajpai, Manas Bharadia, Jinshri, Abhishek<span>Team of 4, IIM Mumbai</span></div>
+        </div>
+      </div>
+      <div class="vcard">
+        <div class="vh">
+          <div class="ic"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 2 4 7v9c0 7 5 12 12 14 7-2 12-7 12-14V7Zm-2 19-5-5 1.4-1.4 3.6 3.6 7.6-7.6L23 11Z"/></svg></div>
+          <div><b>You can bid on this one, on a waiver</b><span data-k="showItem">Decorative Lightning Pole (V2) (Q3), E-municipalities, Uttar Pradesh</span></div>
+        </div>
+        <div class="segs" id="segs"><i></i><i class="wv"></i><i></i><i></i></div>
+        <div class="rows" id="rows">
+          <div class="row"><div class="rt"><b>Bidder turnover</b><span>Asks 12 lakh, you have 40 lakh</span></div><span class="pg">p. 1</span><span class="tag go">Met</span></div>
+          <div class="row"><div class="rt"><b>Past experience</b><span>Asks 3 years, you have 2 years</span></div><span class="pg">p. 1</span><span class="tag wv">Waived</span></div>
+          <div class="row"><div class="rt"><b>OEM turnover</b><span>Asks 15 lakh, you have 40 lakh</span></div><span class="pg">p. 1</span><span class="tag go">Met</span></div>
+          <div class="row"><div class="rt"><b>Past performance</b><span>Asks 13 units in one year, you have 200</span></div><span class="pg">p. 2</span><span class="tag go">Met</span></div>
+        </div>
+        <div class="vf">A real GeM bid, <span data-k="showBid">GEM/2026/B/8326400</span>, read for a fictional sample MSE firm</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 GeM is huge -->
+<section class="slide" data-sec="The problem">
+  <div class="body">
+    <div class="eyebrow">The problem</div>
+    <h1 class="t">GeM is huge, and every bid is <em>a long PDF</em></h1>
+    <div class="grid" style="grid-template-columns: 1.5fr 1fr 1fr 1fr; grid-auto-rows: minmax(400px, auto);">
+      <div class="tile blue"><div class="k">Bought through GeM, FY 2025-26</div><div class="v" style="font-size:64px;white-space:nowrap;">Rs 5,02,776 <small>crore</small></div></div>
+      <div class="tile"><div class="k">Share that went to MSMEs</div><div class="v">47.2%</div></div>
+      <div class="tile"><div class="k">Pages in <span data-k="n">60</span> live bids we read</div><div class="v" data-k="pagesTotal">516</div></div>
+      <div class="tile"><div class="k">Pages in one bid</div><div class="v" style="font-size:72px;white-space:nowrap;"><span data-k="pagesRange">5 to 17</span></div><div class="d">median <span data-k="pagesMedian">8</span>, each one read before you can bid</div></div>
+    </div>
+    <p class="lead" style="margin-top:64px;font-size:36px;color:var(--ink);">Each bid hides its conditions in tables, in two languages, across many pages.</p>
+    <div class="src">Source: Rajya Sabha reply, reported by KNN India, 12 Aug 2026. Bid pages: our own count of GeM bids, 6 Dec 2026.</div>
+  </div>
+</section>
+
+<!-- 3 small firms -->
+<section class="slide" data-sec="The problem">
+  <div class="body">
+    <div class="eyebrow">Why it matters</div>
+    <h1 class="t">Small firms often qualify, <em>but cannot tell</em></h1>
+    <div style="display:grid; grid-template-columns: 1fr 520px; gap: 96px; align-items:start;">
+      <div>
+        <div style="font-size:24px;color:var(--ink-2);margin-bottom:24px;">Out of <span data-k="n">60</span> live GeM bids</div>
+        <div class="bars" id="bars3">
+          <div class="bar"><div class="bl"><span>Ask turnover or past experience</span><b data-k="asksSize">46</b></div><div class="tr"><div class="fl" data-w="asksSize"></div></div></div>
+          <div class="bar"><div class="bl"><span>Relax it for MSEs</span><b data-k="relaxMse">24</b></div><div class="tr"><div class="fl" data-w="relaxMse"></div></div></div>
+          <div class="bar"><div class="bl"><span>Relax it for startups</span><b data-k="relaxStartup">15</b></div><div class="tr"><div class="fl" data-w="relaxStartup"></div></div></div>
+          <div class="bar"><div class="bl"><span>Ask a bid deposit</span><b data-k="emdN">24</b></div><div class="tr"><div class="fl" data-w="emdN"></div></div></div>
+          <div class="bar"><div class="bl"><span>Ask for a BIS licence</span><b data-k="bis">14</b></div><div class="tr"><div class="fl" data-w="bis"></div></div></div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="tile dark"><div class="k">Today a consultant reads it</div><div class="v" style="font-size:72px;">Rs 1,429 <small>a bid</small></div><div class="d">Rs 10,000 for 7 bids (Vakil Adda)</div></div>
+        <div class="tile"><div class="k">The waivers sit in the fine print</div><div class="d" style="margin-top:0;color:var(--ink);font-size:28px;">So many MSEs never bid on tenders they could win.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 what we built -->
+<section class="slide" data-sec="What we built">
+  <div class="body">
+    <div class="eyebrow">What we built <span class="tag go" style="margin-left:16px;vertical-align:middle;">Working today</span></div>
+    <h1 class="t">One tool from tender PDF <em>to a bid you can sign</em></h1>
+    <div style="display:grid; grid-template-columns: 720px 1fr; gap: 64px; align-items:start;">
+      <ol class="nlist">
+        <li><span class="n">01</span>Reads any GeM goods bid PDF</li>
+        <li><span class="n">02</span>Checks each condition against your firm</li>
+        <li><span class="n">03</span>Shows the page behind every check</li>
+        <li><span class="n">04</span>Prepares a bid pack to sign</li>
+        <li><span class="n">05</span>Shows what would open more tenders</li>
+      </ol>
+      <img class="shot" src="/static/img/present/home.jpg" alt="This week screen of the app">
+    </div>
+  </div>
+</section>
+
+<!-- 5 how it works -->
+<section class="slide" data-sec="How it works">
+  <div class="body">
+    <div class="eyebrow">How it works</div>
+    <h1 class="t">Plain rules, <em>no AI in the verdict</em></h1>
+    <div class="pipe">
+      <div class="st"><div class="no">1</div><b>Tender PDF</b><span>From GeM, or your own upload</span></div>
+      <div class="st"><div class="no">2</div><b>Parser</b><span>Reads tables cell by cell, keeps the page</span></div>
+      <div class="st"><div class="no">3</div><b>Rules</b><span>Your firm against each condition, with waivers</span></div>
+      <div class="st hl"><div class="no">4</div><b>Verdict + clause</b><span>Every check with its page</span></div>
+      <div class="st"><div class="no">5</div><b>Bid pack</b><span>Checklist and filled declarations</span></div>
+    </div>
+    <div style="margin-top:56px; font-size:24px; color:var(--ink-2); margin-bottom:16px;">The worst check decides the verdict</div>
+    <div class="order">
+      <span class="tag no">Cannot bid</span><span class="gt">&gt;</span>
+      <span class="tag rv">Check first</span><span class="gt">&gt;</span>
+      <span class="tag wv">Can bid on a waiver</span><span class="gt">&gt;</span>
+      <span class="tag go">Can bid</span>
+    </div>
+    <div class="grid" style="grid-template-columns: 1fr 1fr; margin-top:48px;">
+      <div class="tile"><div class="k">Example check</div><div class="d" style="margin-top:0;color:var(--ink);font-size:28px;">Asks 3 years, firm has 2, bid relaxes it for MSEs <span class="pg">p. 1</span> <span class="tag wv">Waived</span></div></div>
+      <div class="tile dark"><div class="k">No AI in the verdict</div><div class="d" style="margin-top:0;color:var(--ink);font-size:28px;">Same PDF, same answer, every time. A person signs and submits.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 live demo -->
+<section class="slide white" data-sec="Live demo">
+  <div class="body">
+    <div class="eyebrow">Live demo</div>
+    <h1 class="t">Let us show you, <em>on live GeM bids</em></h1>
+    <div class="steps">
+      <div class="tile"><div class="n">1</div><p>Log in as the sample MSE firm</p></div>
+      <div class="tile"><div class="n">2</div><p>This week: <span data-k="canBid">24</span> of <span data-k="n">60</span> open to it</p></div>
+      <div class="tile"><div class="n">3</div><p>Open a blocked tender, click the page</p></div>
+      <div class="tile"><div class="n">4</div><p>Open more, then download the bid pack</p></div>
+    </div>
+    <div style="margin-top:96px; display:flex; align-items:center; gap:48px;">
+      <a class="bigbtn" href="/app">Open the live app <svg viewBox="0 0 32 32" fill="currentColor"><path d="m18 6-1.43 1.39L24.15 15H4v2h20.15l-7.58 7.57L18 26l10-10z"/></svg></a>
+      <div style="font-size:24px;color:var(--ink-2);line-height:1.5;">Demo login<br><b style="color:var(--ink);font-weight:600;">demo@tenderbid.local</b> / demo1234</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 clause -->
+<section class="slide" data-sec="Proof">
+  <div class="body">
+    <div class="eyebrow">Trust</div>
+    <h1 class="t">Every check shows <em>the page it came from</em></h1>
+    <div style="display:grid; grid-template-columns: 1fr 440px; gap: 56px; align-items:start;">
+      <img class="shot" style="height:690px;object-fit:cover;object-position:top left;" src="/static/img/present/clause-panel.jpg" alt="Clause panel with the tender page open">
+      <div>
+        <p class="lead" style="color:var(--ink);">Click <span class="pg">p. 1</span> and the tender opens on that page, the clause marked.</p>
+        <div class="grid" style="margin-top:40px;">
+          <div class="tile"><div class="k">Clauses read, each with a page</div><div class="v" data-k="clauses">441</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 bid pack -->
+<section class="slide" data-sec="Bid pack">
+  <div class="body">
+    <div class="eyebrow">The bid pack</div>
+    <h1 class="t">A bid pack, <em>filled in and ready to sign</em></h1>
+    <div style="display:grid; grid-template-columns: 1fr 1fr 560px; gap: 40px; align-items:start;">
+      <img class="shot" src="/static/img/present/bidpack-p1.jpg" alt="Bid pack first page" style="max-height:640px;width:auto;max-width:100%;">
+      <img class="shot" src="/static/img/present/bidpack-letter.jpg" alt="Bid pack declaration letter" style="max-height:640px;width:auto;max-width:100%;">
+      <div class="grid">
+        <div class="tile"><div class="k">Pages in this pack</div><div class="v">9</div><div class="d">Checklist, then declarations on your details</div></div>
+        <div class="tile blue"><div class="k">Fields matched, hand check of 10 bids</div><div class="v">120 <small>of 120</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 ladder -->
+<section class="slide" data-sec="Open more">
+  <div class="body">
+    <div class="eyebrow">Open more</div>
+    <h1 class="t">What would <em>open more tenders</em></h1>
+    <div style="font-size:30px;margin-bottom:24px;">Get a BIS licence for the product: <b style="font-weight:600;color:var(--blue);">+<span data-k="ladderAdds">9</span> tenders</b></div>
+    <div class="lad" id="lad" style="--a:40; --b:15;"><div class="a"></div><div class="b"></div></div>
+    <div class="ladk"><span><span class="tag go" style="height:32px;font-size:20px;">Open today</span> &nbsp;<b data-k="ladderStart" style="color:var(--ink);font-size:28px;">24</b></span><span><span class="tag wv" style="height:32px;font-size:20px;">After the licence</span> &nbsp;<b data-k="ladderEnd" style="color:var(--ink);font-size:28px;">33</b> of <span data-k="n">60</span></span></div>
+    <div class="grid" style="grid-template-columns: repeat(3, 1fr); margin-top:56px;">
+      <div class="tile"><div class="k">Tenders lost on one condition</div><div class="v" data-k="nearMisses">22</div></div>
+      <div class="tile"><div class="k">Opened by MSE status alone</div><div class="v" data-k="opened">4</div></div>
+      <div class="tile"><div class="k">Top reason it says no</div><div class="v" style="font-size:52px;line-height:1.2;" data-k="topFail">Past experience</div><div class="d"><span data-k="topFailN">18</span> tenders</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 comparison -->
+<section class="slide white" data-sec="Compare">
+  <div class="body" style="padding-top:48px;">
+    <div class="eyebrow">How we are different</div>
+    <h1 class="t" style="margin-bottom:32px;">Others search or advise. <em>We show the clause.</em></h1>
+    <table class="cmp">
+      <thead><tr><th></th><th class="us">PakkaBid</th><th>BidAssist</th><th>Grovia Tender</th><th>GeM Bid Copilot</th><th>Consultants</th></tr></thead>
+      <tbody>
+        <tr><th>What it is</th><td class="us">Eligibility checks and bid pack</td><td>Search, alerts, go / no-go</td><td>AI bid workspace with eligibility review</td><td>On Apify: eligible or not, bid pack</td><td>Read the tender and file for you</td></tr>
+        <tr><th>Clause behind every check</th><td class="us"><span class="tag go">Yes, page</span></td><td><span class="tag ns">Not stated</span></td><td><span class="tag ns">Not stated</span></td><td><span class="tag go">Yes, page</span></td><td><span class="tag ns">Not stated</span></td></tr>
+        <tr><th>Bid pack, declarations filled</th><td class="us"><span class="tag go">Yes</span></td><td><span class="tag ns">Not stated</span></td><td><span class="tag ns">Not stated</span></td><td><span class="tag go">Bid pack</span><span class="note">filled declarations not stated</span></td><td><span class="tag go">Yes, by hand</span></td></tr>
+        <tr><th>What would open more tenders</th><td class="us"><span class="tag go">Yes</span></td><td><span class="tag ns">Not stated</span></td><td><span class="tag ns">Not stated</span></td><td><span class="tag ns">Not stated</span></td><td><span class="tag ns">Not stated</span></td></tr>
+        <tr><th>No AI in the verdict</th><td class="us"><span class="tag go">Yes, rules</span></td><td><span class="tag ns">Not stated</span></td><td><span class="tag no">No, AI</span></td><td><span class="tag no">No, AI</span></td><td><span class="tag go">Yes, a person</span></td></tr>
+        <tr><th>Runs on your machine</th><td class="us"><span class="tag go">Yes</span></td><td><span class="tag ns">Not stated</span></td><td><span class="tag ns">Not stated</span></td><td><span class="tag no">No, Apify cloud</span></td><td><span class="tag ns">Not a tool</span></td></tr>
+        <tr><th>Price</th><td class="us">Checks free, Rs 249 a bid pack<span class="note">proposal, not tested</span></td><td>Rs 299 a tender</td><td>Rs 3,999 a month</td><td>Per run, in dollars</td><td>Rs 10,000 for 7 bids</td></tr>
+      </tbody>
+    </table>
+    <div class="src" style="padding-top:16px;">From each product's public page. "Not stated" means we could not find it, not that it is missing.</div>
+  </div>
+</section>
+
+<!-- 11 USPs -->
+<section class="slide" data-sec="Why us">
+  <div class="body">
+    <div class="eyebrow">Our USPs</div>
+    <h1 class="t">Five things, <em>each with a number behind it</em></h1>
+    <div class="usp">
+      <div class="u"><span class="n">01</span><b>Every check cites its page</b><div class="p"><span data-k="clauses">441</span><small>clauses, each with a page</small></div></div>
+      <div class="u"><span class="n">02</span><b>No AI in the verdict, only tested rules</b><div class="p">348<small>automated tests</small></div></div>
+      <div class="u"><span class="n">03</span><b>Bid pack with declarations filled</b><div class="p">120 of 120<small>fields matched by hand check</small></div></div>
+      <div class="u"><span class="n">04</span><b>Shows what would open more tenders</b><div class="p"><span data-k="ladderStart">24</span> to <span data-k="ladderEnd">33</span><small>with one BIS licence</small></div></div>
+      <div class="u"><span class="n">05</span><b>Finds MSE waivers in the fine print</b><div class="p" data-k2="waived">Rs <span data-k="waived">27,32,030</span><small>deposits waived</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 tested -->
+<section class="slide" data-sec="Results">
+  <div class="body">
+    <div class="eyebrow">Results</div>
+    <h1 class="t">Tested on <span data-k="n">60</span> live GeM tenders</h1>
+    <div class="grid" style="grid-template-columns: 1.4fr 1fr 1fr;">
+      <div class="tile" style="grid-row: span 2;">
+        <div class="k">Open to the sample MSE firm</div>
+        <div class="v"><span data-k="canBid">24</span> <small>of <span data-k="n">60</span></small></div>
+        <div class="stack" id="stack" style="margin-top:40px;"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="tile"><div class="k">Pages read</div><div class="v" data-k="pagesTotal">516</div></div>
+      <div class="tile"><div class="k">Verdicts right, 20 tender and firm pairs</div><div class="v">20 <small>of 20</small></div><div class="d">67 of 68 conditions. Labels written by an AI assistant from the PDFs, not a hand check</div></div>
+      <div class="tile"><div class="k">Buyer terms files read</div><div class="v"><span data-k="termsRead">30</span> <small>of <span data-k="terms">33</span></small></div></div>
+      <div class="tile blue"><div class="k">Automated tests</div><div class="v">348</div></div>
+    </div>
+    <div class="src">GeM goods bids downloaded 6 Dec 2026, closing <span data-k="closing">7 to 12 Dec 2026</span>. The sample firm is fictional.</div>
+  </div>
+</section>
+
+<!-- 13 business -->
+<section class="slide" data-sec="Business">
+  <div class="body">
+    <div class="eyebrow">Who pays and what it is worth</div>
+    <h1 class="t">MSE suppliers on GeM, <em>paying per bid</em></h1>
+    <div class="assume"><span class="tag rv">Assumption</span><span class="tag rv">Proposal</span> Prices are our proposal, not yet tested with buyers.</div>
+    <div class="grid" style="grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(360px, auto);">
+      <div class="tile"><div class="k">Eligibility checks</div><div class="v">Free</div><div class="d">Brings firms in</div></div>
+      <div class="tile blue"><div class="k">Bid pack</div><div class="v">Rs 249 <small>per bid</small></div><div class="d">About a sixth of a consultant's Rs 1,429</div></div>
+      <div class="tile"><div class="k">Regular bidders</div><div class="v">Rs 999 <small>a month</small></div><div class="d">For firms that bid every week</div></div>
+    </div>
+    <p class="lead" style="margin-top:64px;font-size:36px;color:var(--ink);">47.2% of Rs 5,02,776 crore already goes to MSMEs. Each bid they win is worth far more than Rs 249.</p>
+  </div>
+</section>
+
+<!-- 14 real / not / next -->
+<section class="slide" data-sec="What is real">
+  <div class="body">
+    <div class="eyebrow">Honest status</div>
+    <h1 class="t">What is real, what is not, <em>what is next</em></h1>
+    <div class="cols">
+      <div class="col"><span class="tag go">Built, working today</span><h3>In the demo</h3><ul>
+        <li>Reads standard GeM goods bid PDFs, no AI</li>
+        <li>Verdict per condition, with MSE and startup waivers</li>
+        <li>Page behind every check</li>
+        <li>Bid pack and document checklist</li>
+        <li>Open more, accounts, upload your own PDF</li></ul></div>
+      <div class="col nb"><span class="tag rv">Not built yet</span><h3>Not in the demo</h3><ul>
+        <li>Daily fetch from GeM; data is one download, 6 Dec 2026</li>
+        <li>Alerts for new tenders</li>
+        <li>Custom, BOQ and services bids</li>
+        <li>Filing on GeM: a person signs and submits</li></ul></div>
+      <div class="col nx"><span class="tag wv">Next</span><h3>Planned</h3><ul>
+        <li>Daily GeM fetch and alerts</li>
+        <li>Pilot with real MSE firms</li>
+        <li>Test the prices with buyers</li>
+        <li>More bid types</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 thank you -->
+<section class="slide white" data-sec="Thank you">
+  <div class="body" style="justify-content:center;">
+    <div style="display:flex;align-items:center;gap:40px;margin-bottom:48px;"><img class="endlogo" style="margin:0" src="/static/img/brand/logo.svg" alt="PakkaBid"><span style="font-size:40px;font-weight:600;">Know before you bid</span></div>
+    <div class="eyebrow">Thank you</div>
+    <h1 style="font-size:160px;font-weight:300;line-height:1;letter-spacing:-1px;margin-bottom:48px;">Questions</h1>
+    <p class="q" style="font-size:36px;">Can my firm bid on this GeM tender? <span style="color:var(--blue)">The answer, with the clause behind it.</span></p>
+    <div style="margin-top:56px;display:flex;align-items:center;gap:40px;">
+      <a class="bigbtn" href="/app">Try it live <svg viewBox="0 0 32 32" fill="currentColor"><path d="m18 6-1.43 1.39L24.15 15H4v2h20.15l-7.58 7.57L18 26l10-10z"/></svg></a>
+      <div style="font-size:28px;">Live at <b style="font-weight:600;" id="liveurl">pakkabid.iimmumbai.in</b></div>
+    </div>
+    <div class="team" style="margin-top:72px;">
+      <img src="/static/img/iim-mumbai.png" alt="IIM Mumbai">
+      <div class="who">Harsh Bajpai, Manas Bharadia, Jinshri, Abhishek<span>IIM Mumbai BUILDATHON, 6 Dec 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<div id="prog"></div>
+<div id="count">1 / 15</div>
+</div>
+<script src="/static/present.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up your company - PakkaBid</title>
+<link rel="icon" type="image/svg+xml" href="/static/img/brand/icon.svg">
+<link rel="preload" href="/static/fonts/plex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/landing.css">
+<style>
+  body.cb { background: #f4f4f4; }
+  .cb .top { max-width: none; padding: 0; }
+  .cb .top-actions .btn { height: 48px; }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 48px 32px 96px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+  .steps div { font-size: 14px; color: #525252; padding-top: 8px; border-top: 2px solid #c6c6c6; transition: border-color .2s ease; }
+  .steps i { display: none; }
+  .steps .done, .steps .on { border-top-color: #0f62fe; }
+  .steps .on { color: #161616; font-weight: 600; }
+  .cb .card { padding: 32px; border: 1px solid #e0e0e0; }
+  .cb .card .eyebrow { color: #0f62fe; }
+  .card h1 { font-size: 32px; font-weight: 400; line-height: 1.25; margin-top: 8px; }
+  .card .lede { color: #525252; margin: 8px 0 32px; font-size: 14px; line-height: 1.43; }
+  .stage { display: grid; gap: 24px; }
+  .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #e0e0e0; border: 1px solid #e0e0e0; }
+  .opt { display: grid; gap: 8px; align-content: start; padding: 16px; background: #fff; cursor: pointer; outline: 2px solid transparent; outline-offset: -2px; transition: background .11s ease; }
+  .opt:hover { background: #e8e8e8; }
+  .opt:has(input:checked) { outline-color: #0f62fe; background: #edf5ff; }
+  .opt input { accent-color: #0f62fe; width: 16px; height: 16px; margin: 0; }
+  .opt b { font-weight: 600; font-size: 14px; }
+  .opt span { color: #525252; font-size: 12px; letter-spacing: 0.32px; line-height: 1.33; }
+  .cb .row2 { gap: 24px 16px; }
+  .cb .tick { font-size: 14px; }
+  .cb .tick input { accent-color: #0f62fe; width: 16px; height: 16px; }
+  .nav { display: flex; justify-content: space-between; margin: 32px -32px -32px; border-top: 1px solid #e0e0e0; }
+  .nav .btn { min-width: 50%; flex: 1; height: 64px; align-items: center; }
+  .nav .btn.ghost { border: 0; background: #393939; color: #fff; }
+  .nav .btn.ghost:hover { background: #4c4c4c; color: #fff; }
+  .nav .btn[hidden] { display: none; }
+  .nav .btn:focus-visible { outline: 2px solid #fff; outline-offset: -4px; box-shadow: inset 0 0 0 4px #0f62fe; }
+  .hint { color: #6f6f6f; font-size: 12px; letter-spacing: 0.32px; }
+  .own textarea { width: 100%; font: inherit; font-size: 14px; padding: 11px 16px; border: 0; border-bottom: 1px solid #8d8d8d; background: #f4f4f4; resize: vertical; }
+  .own textarea:focus { outline: 2px solid #0f62fe; outline-offset: -2px; }
+  .own-act { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+  .own-act .hint.done { color: #198038; }
+  @media (max-width: 700px) { .status { grid-template-columns: 1fr; } .wrap { padding: 24px 16px 64px; } }
+</style>
+</head>
+<body class="cb">
+<header class="topbar"><div class="top">
+  <a class="brand" href="/"><img class="brand-logo" src="/static/img/brand/logo.svg" alt="PakkaBid" width="96" height="26"></a>
+  <div class="top-actions"><a class="btn glass sm" href="/logout">Log out</a></div>
+</div></header>
+<main class="wrap">
+  <div class="steps" id="steps"></div>
+  <form class="card" id="f" novalidate>
+    <span class="eyebrow" id="eyebrow"></span>
+    <h1 id="h"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="err" id="err" hidden></div>
+
+    <div class="stage" data-step="buyer" hidden>
+      <label class="field"><span>Organisation or office that buys</span><input name="org" placeholder="e.g. IIM Mumbai, Purchase Section"></label>
+      <p class="hint">That is all a buyer needs. Next you pick a tender (upload its PDF or find it on GeM) and list the vendors who offered.</p>
+    </div>
+
+    <div class="stage" data-step="0">
+      <label class="field"><span>Company name</span><input name="name" required></label>
+      <div class="field own"><label for="about"><span>Your firm in your own words (optional): what it makes, sells or does, turnover, since when</span></label>
+        <textarea id="about" name="about" rows="2" placeholder="e.g. We make steel almirahs and office chairs in Nagpur. Turnover 85 lakh, since 2018. Udyam registered."></textarea>
+        <div class="own-act"><button type="button" class="btn sm" id="read">Fill in from this</button><span class="hint" id="readOut">Read by fixed rules, not AI. You check every box after.</span></div></div>
+      <label class="field"><span>What you sell or the service you give, comma between items. Your tenders come from this, and new GeM bids for it are pulled in for you.</span><input name="sells" placeholder="e.g. office chair, steel almirah, CCTV camera, security guard services"></label>
+      <div class="status">
+        <label class="opt"><input type="checkbox" name="is_mse"><b>Registered MSE</b><span>Udyam registration. Many bids relax turnover and experience for MSEs.</span></label>
+        <label class="opt"><input type="checkbox" name="is_startup"><b>DPIIT startup</b><span>Recognised by DPIIT. Some bids relax the same conditions.</span></label>
+        <label class="opt"><input type="checkbox" name="is_oem"><b>We make the product</b><span>Manufacturer (OEM), not a reseller. Decides the deposit waiver.</span></label>
+      </div>
+    </div>
+
+    <div class="stage" data-step="1" hidden>
+      <div class="row2">
+        <label class="field"><span>Average yearly turnover, last 3 years (lakh)</span><input name="avg_turnover_lakh" type="number" min="0" required></label>
+        <label class="field"><span>Years in this line of business</span><input name="experience_years" type="number" min="0" required></label>
+        <label class="field"><span>Most units supplied to government in one year (goods)</span><input name="max_similar_qty_one_year" type="number" min="0"></label>
+        <label class="field"><span>Local content of the product (%)</span><input name="local_content_pct" type="number" min="0" max="100"></label>
+        <label class="field"><span>Manufacturer's turnover, if you resell (lakh)</span><input name="oem_turnover_lakh" type="number" min="0"></label>
+        <label class="field"><span>BIS licence for the product</span><select name="has_bis"><option value="">Not sure</option><option value="yes">Held</option><option value="no">Not held</option></select></label>
+      </div>
+      <p class="hint">Leave a box empty if you do not know. The tender is then marked "check first", never "can bid".</p>
+    </div>
+
+    <div class="stage" data-step="2" hidden>
+      <div class="doc-grid" id="docs" style="max-height:none"></div>
+    </div>
+
+    <div class="stage" data-step="3" hidden>
+      <div class="row2">
+        <label class="field"><span>Registered address</span><input name="address"></label>
+        <label class="field"><span>Place of signing</span><input name="place"></label>
+        <label class="field"><span>GSTIN</span><input name="gstin"></label>
+        <label class="field"><span>PAN</span><input name="pan"></label>
+        <label class="field"><span>Udyam number</span><input name="udyam_no"></label>
+        <label class="field"><span>DPIIT number</span><input name="dpiit_no"></label>
+        <label class="field"><span>Signatory name</span><input name="signatory_name"></label>
+        <label class="field"><span>Signatory designation</span><input name="signatory_designation"></label>
+        <label class="field"><span>Firm phone (letterhead)</span><input name="phone" type="tel" autocomplete="tel"></label>
+        <label class="field"><span>Firm email (letterhead)</span><input name="email" type="text" inputmode="email" autocomplete="email"></label>
+      </div>
+      <p class="hint">Optional. These fill the letterhead and the letters in your bid pack. Anything left empty becomes a blank line to fill by hand.</p>
+    </div>
+
+    <div class="nav"><button class="btn ghost" type="button" id="back">Back</button><button class="btn" type="submit" id="next">Next</button></div>
+  </form>
+</main>
+<script>
+(() => {
+  const STEPS = [
+    ['Step 1 of 4', 'Tell us about your company', 'Who is bidding, and which status it holds.'],
+    ['Step 2 of 4', 'Turnover and experience', 'The figures GeM bids test against.'],
+    ['Step 3 of 4', 'Documents you already have', 'We tick these off every tender\'s checklist.'],
+    ['Step 4 of 4', 'Details for your declarations', 'Used to pre-fill the letters in your bid pack.'],
+  ];
+  const NUMS = ['avg_turnover_lakh', 'experience_years', 'max_similar_qty_one_year', 'local_content_pct', 'oem_turnover_lakh'];
+  const TEXT = ['sells', 'address', 'place', 'gstin', 'pan', 'udyam_no', 'dpiit_no', 'signatory_name', 'signatory_designation', 'phone', 'email'];
+  const f = document.getElementById('f'), err = document.getElementById('err');
+  let step = 0, profile = {}, role = 'bidder';
+  const BUYER = ['Buyer setup', 'Who is buying?', 'Your organisation\'s name goes on the screening sheet you download.'];
+  const show = (m) => { err.textContent = m; err.hidden = !m; };
+  const draw = () => {
+    if (role === 'buyer') {
+      document.getElementById('steps').innerHTML = '';
+      [document.getElementById('eyebrow').textContent, document.getElementById('h').textContent, document.getElementById('lede').textContent] = BUYER;
+      f.querySelectorAll('.stage').forEach((s) => (s.hidden = s.dataset.step !== 'buyer'));
+      document.getElementById('back').hidden = true;
+      document.getElementById('next').textContent = 'Finish and screen vendors';
+      return show('');
+    }
+    document.getElementById('steps').innerHTML = STEPS.map((s, i) => `<div class="${i < step ? 'done' : i === step ? 'on' : ''}"><i></i>${s[1]}</div>`).join('');
+    [document.getElementById('eyebrow').textContent, document.getElementById('h').textContent, document.getElementById('lede').textContent] = STEPS[step];
+    f.querySelectorAll('.stage').forEach((s) => (s.hidden = s.dataset.step !== String(step)));
+    document.getElementById('back').hidden = !step;
+    document.getElementById('next').textContent = step === 3 ? 'Finish and see my tenders' : 'Next';
+    show('');
+  };
+  const collect = () => {
+    const p = { ...profile, name: f.name.value.trim(), about: f.about.value.trim() || undefined, is_mse: f.is_mse.checked, is_startup: f.is_startup.checked, is_oem: f.is_oem.checked,
+      documents: [...f.querySelectorAll('input[name=doc]:checked')].map((n) => n.value) };
+    NUMS.forEach((k) => { if (f[k].value !== '') p[k] = Number(f[k].value); else delete p[k]; });
+    TEXT.forEach((k) => { if (f[k].value.trim()) p[k] = f[k].value.trim(); else delete p[k]; });
+    if (f.has_bis.value) p.has_bis = f.has_bis.value === 'yes'; else delete p.has_bis;
+    return p;
+  };
+  const valid = () => {
+    if (step === 0 && !f.name.value.trim()) return 'Please give the company name.';
+    if (step === 0 && !f.sells.value.trim()) return 'Please say what the firm sells or the service it gives. Your tenders come from it.';
+    if (step === 1 && (f.avg_turnover_lakh.value === '' || f.experience_years.value === '')) return 'Please give turnover and years of experience.';
+    return '';
+  };
+  document.getElementById('back').addEventListener('click', () => { if (step) { step--; draw(); } });
+  // the firm's own words, read on the server by fixed rules; everything lands in the boxes for the firm to check
+  document.getElementById('read').addEventListener('click', async () => {
+    const out = document.getElementById('readOut'), text = f.about.value.trim();
+    if (!text) { f.about.focus(); return; }
+    try {
+      const r = await fetch('/api/describe', { method: 'POST', body: JSON.stringify({ text }) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'Could not read that');
+      const got = [];
+      if (d.products.length) {
+        const have = f.sells.value.split(/[,;]/).map((x) => x.trim()).filter(Boolean);
+        const add = d.products.map((p) => p.name).filter((n) => !have.some((h) => h.toLowerCase() === n.toLowerCase()));
+        f.sells.value = [...have, ...add].join(', ').slice(0, 400);
+        profile.products = d.products.map(({ name, role }) => ({ name, role }));
+        got.push(`what you sell (${d.products.length})`);
+      }
+      if (d.capacity) profile.capacity = d.capacity;
+      const fig = d.figures;
+      if (fig.avg_turnover_lakh != null) { f.avg_turnover_lakh.value = fig.avg_turnover_lakh; got.push(`turnover ${fig.avg_turnover_lakh} lakh`); }
+      if (fig.experience_years != null) { f.experience_years.value = fig.experience_years; got.push(`${fig.experience_years} years`); }
+      if (fig.is_mse) { f.is_mse.checked = true; got.push('MSE'); }
+      if (fig.is_startup) { f.is_startup.checked = true; got.push('startup'); }
+      if (fig.is_oem != null) { f.is_oem.checked = !!fig.is_oem; if (fig.is_oem) got.push('you make it'); }
+      if (fig.place && !f.place.value) f.place.value = fig.place;
+      for (const name of fig.documents || []) {
+        const box = [...f.querySelectorAll('input[name=doc]')].find((n) => n.value === name);
+        if (box && !box.checked) { box.checked = true; got.push(name); }
+      }
+      out.textContent = got.length ? `Filled in: ${got.join(', ')}. Check each step before you finish.` : 'Nothing could be read from that. Try “We make …” or “We provide …”.';
+      out.classList.toggle('done', !!got.length);
+    } catch (x) { show(x.message); }
+  });
+  const save = async (body, to) => {
+    const r = await fetch('/api/profile', { method: 'POST', body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || `Server answered ${r.status}`);
+    localStorage.setItem('tba.profile', JSON.stringify(j.profile || body.profile));
+    localStorage.removeItem('tba.portfolio');
+    location.href = to;
+  };
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (role === 'buyer') {
+      if (!f.org.value.trim()) return show('Please give the organisation name.');
+      try { return await save({ profile: { ...profile, name: f.org.value.trim() }, onboarded: true, role: 'buyer' }, '/app#/screen'); }
+      catch (x) { return show(x.message); }
+    }
+    const m = valid(); if (m) return show(m);
+    if (step < 3) { step++; draw(); return; }
+    try { await save({ profile: collect(), onboarded: true, role: 'bidder' }, '/app'); } catch (x) { show(x.message); }
+  });
+  (async () => {
+    const [meta, me] = await Promise.all([fetch('/api/meta').then((r) => r.json()), fetch('/api/me').then((r) => (r.ok ? r.json() : {}))]);
+    profile = me.profile || {};
+    role = (me.user && me.user.role) || 'bidder';
+    f.org.value = profile.name || '';
+    const held = new Set(profile.documents || []);
+    document.getElementById('docs').innerHTML = (meta.doc_vocab || []).map((n) => `<label class="tick"><input type="checkbox" name="doc" value="${n.name.replace(/"/g, '&quot;')}" ${held.has(n.name) ? 'checked' : ''}><span>${n.name.replace(/</g, '&lt;')}${n.proof ? `<small class="hint" style="display:block">${n.proof.replace(/</g, '&lt;')}</small>` : ''}</span></label>`).join('');
+    f.name.value = profile.name || '';
+    f.about.value = profile.about || '';
+    f.is_mse.checked = !!profile.is_mse; f.is_startup.checked = !!profile.is_startup; f.is_oem.checked = !!profile.is_oem;
+    [...NUMS, ...TEXT].forEach((k) => { if (profile[k] != null) f[k].value = profile[k]; });
+    f.has_bis.value = profile.has_bis === true ? 'yes' : profile.has_bis === false ? 'no' : '';
+    draw();
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tender Bid Agent: three looks to pick from</title>
+<style>
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/plex.woff2") format("woff2"); font-weight: 100 700; }
+body { margin: 0; padding: 28px 32px 60px; background: #1b1d21; color: #f1f1ef; font: 15px/1.45 "IBM Plex Sans", system-ui, sans-serif; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+p { margin: 0; color: #a9adb5; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 22px; }
+.o h2 { font-size: 18px; font-weight: 600; margin: 0 0 2px; display: flex; gap: 10px; align-items: center; }
+.o h2 b { width: 30px; height: 30px; border-radius: 8px; background: #f1f1ef; color: #1b1d21; display: grid; place-items: center; }
+.o p { min-height: 66px; margin: 6px 0 12px; }
+.o img { width: 100%; display: block; border-radius: 10px; margin-bottom: 12px; }
+.o a { color: #f1f1ef; }
+</style>
+</head>
+<body>
+<h1>Three looks, same data, same two screens. Pick one</h1>
+<p>Top: the home screen. Bottom: one tender (All in One Personal Computers, Bihar, which the sample firm cannot bid on). Each link opens the live mock-up.</p>
+<div class="grid">
+  <div class="o"><h2><b>A</b>Qualification matrix</h2><p>One row per tender, one column per condition. The whole portfolio and every reason on one screen, the way a bid office keeps it in Excel. A row opens a side drawer with the page.</p><img src="shots/a-home.png" alt="A, home"><img src="shots/a-tender.png" alt="A, tender"><a href="a.html">Open A live</a></div>
+  <div class="o"><h2><b>B</b>Closing-day planner</h2><p>A weekly board: what you can bid on, stacked by the day it closes, with what is left to arrange. Soft cards and colour, the look of a finished product.</p><img src="shots/b-home.png" alt="B, home"><img src="shots/b-tender.png" alt="B, tender"><a href="b.html">Open B live</a></div>
+  <div class="o"><h2><b>C</b>Deadline board</h2><p>A station departure board for tenders: countdown first, a lamp for open or closed to you. Each tender is a ticket with its gates. Dark, and nothing else looks like it.</p><img src="shots/c-home.png" alt="C, home"><img src="shots/c-tender.png" alt="C, tender"><a href="c.html">Open C live</a></div>
+</div>
+</body>
+</html>

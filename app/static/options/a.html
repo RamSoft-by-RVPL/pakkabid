@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option A: qualification matrix</title>
+<style>
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/plex.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+:root { --ink: #14171c; --ink-2: #474d57; --muted: #7a818c; --line: #e4e7eb; --soft: #f5f6f8; --pass: #1f8a45; --pass-bg: #dff3e4; --fail: #d6362b; --wv: #1c5fd4; --wv-bg: #dce8fc; --rv: #94580a; --rv-bg: #fbe7bf; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.4 "IBM Plex Sans", system-ui, sans-serif; color: var(--ink); background: #fff; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+h1, h2, p { margin: 0; }
+.bar { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+.logo { width: 22px; height: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.logo i { border-radius: 2px; background: var(--ink); }
+.logo i:nth-child(2) { background: var(--pass); }
+.logo i:nth-child(3) { background: var(--fail); }
+.bar-r { display: flex; gap: 10px; align-items: center; }
+.who { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; display: flex; align-items: center; gap: 8px; color: var(--ink-2); }
+.who b { font-weight: 600; color: var(--ink); }
+.cta { height: 32px; padding: 0 14px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; display: flex; align-items: center; }
+.wrap { padding: 22px 28px 60px; }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 16px; }
+.head h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.015em; }
+.head h1 em { font-style: normal; color: var(--pass); }
+.head p { color: var(--ink-2); margin-top: 4px; }
+.legend { display: flex; gap: 16px; color: var(--ink-2); font-size: 13px; white-space: nowrap; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.c { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; margin: 0 auto; }
+.c svg { width: 15px; height: 15px; }
+.c.pass { background: var(--pass-bg); color: var(--pass); }
+.c.fail { background: var(--fail); color: #fff; }
+.c.exempt { background: var(--wv-bg); color: var(--wv); }
+.c.review { background: var(--rv-bg); color: var(--rv); }
+.c.na { width: 5px; height: 5px; border-radius: 50%; background: #d3d7dd; }
+.legend .c { width: 18px; height: 18px; border-radius: 5px; margin: 0; }
+.legend .c svg { width: 11px; height: 11px; }
+.legend .c.na { width: 5px; height: 5px; border-radius: 50%; }
+table { width: 100%; border-collapse: collapse; }
+th { position: sticky; top: 0; background: #fff; z-index: 2; text-align: center; font-weight: 500; font-size: 12.5px; color: var(--ink-2); padding: 10px 6px 8px; border-bottom: 1px solid var(--ink); vertical-align: bottom; white-space: nowrap; }
+th small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); margin-top: 3px; }
+th small.bad { color: var(--fail); }
+th .meter { display: block; height: 3px; border-radius: 2px; background: var(--line); margin: 6px 8px 0; overflow: hidden; }
+th .meter i { display: block; height: 100%; background: var(--fail); }
+th.l, td.l { text-align: left; }
+th.r, td.r { text-align: right; }
+td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: center; height: 46px; }
+td.t { padding-left: 0; max-width: 0; width: 34%; }
+td.t b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+td.t span { display: block; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+td.w { color: var(--ink-2); white-space: nowrap; }
+td.d { white-space: nowrap; }
+td.d small { display: block; color: var(--muted); font-size: 12px; }
+td.d.soon small { color: var(--fail); font-weight: 600; }
+td.docs { color: var(--ink-2); white-space: nowrap; font-size: 13px; }
+td.v { text-align: left; white-space: nowrap; font-weight: 600; padding-left: 14px; }
+td.v.eligible { color: var(--pass); }
+td.v.eligible_with_exemption { color: var(--wv); }
+td.v.needs_review { color: var(--rv); }
+td.v.not_eligible { color: var(--muted); font-weight: 500; }
+tr.g td { height: 38px; text-align: left; padding: 16px 0 6px; font-weight: 600; font-size: 13px; border-bottom: 1px solid var(--line); }
+tr.g td span { color: var(--muted); font-weight: 500; margin-left: 6px; }
+tbody tr:not(.g):hover { background: var(--soft); }
+tr.sel { background: #eef3fe !important; }
+tr.no td.t b, tr.no td.d, tr.no td.w { color: var(--muted); }
+
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 540px; background: #fff; border-left: 1px solid var(--line); box-shadow: -18px 0 40px rgba(20, 23, 28, 0.08); padding: 22px 26px; overflow: auto; z-index: 5; }
+.drawer .x { float: right; color: var(--muted); }
+.drawer .tag { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px 0 4px; border-radius: 8px; background: #fdeceb; color: var(--fail); font-weight: 600; }
+.drawer .tag .c { width: 20px; height: 20px; border-radius: 6px; margin: 0; }
+.drawer h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin: 12px 0 2px; }
+.drawer .sub { color: var(--ink-2); }
+.facts { display: flex; gap: 22px; margin: 14px 0 18px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.facts div { font-weight: 600; }
+.facts small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.k { display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.k .c { margin: 0; display: grid; }
+.k b { font-weight: 500; }
+.k span { color: var(--ink-2); display: block; font-size: 13px; }
+.k a { color: var(--muted); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.k.on { background: #fff8d6; margin: 0 -10px; padding: 9px 10px; border-radius: 8px; border-bottom-color: transparent; }
+.page { margin-top: 16px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; position: relative; height: 300px; }
+.page img { width: 100%; display: block; }
+.page .hl { position: absolute; background: #ffd500; opacity: 0.45; mix-blend-mode: multiply; border-radius: 3px; }
+.page .cap { position: absolute; left: 10px; bottom: 10px; background: var(--ink); color: #fff; font-size: 12px; padding: 4px 8px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span>Tender Bid Agent</div>
+  <div class="bar-r"><span class="who">Bidding as <b id="who"></b></span><span class="cta">Check a tender PDF</span></div>
+</div>
+<div class="wrap" id="app"></div>
+<script src="data.js"></script>
+<script>
+const COLS = [['turnover', 'Turnover'], ['experience', 'Experience'], ['oem_turnover', 'OEM turnover'], ['past_performance', 'Past supply'], ['bis', 'BIS licence'], ['local_content', 'Local content'], ['other', 'Other terms']];
+const cell = (s) => s ? `<span class="c ${s}">${ICON[s]}</span>` : '<span class="c na"></span>';
+const LABEL = { eligible: 'Can bid', eligible_with_exemption: 'Can bid, waiver', needs_review: 'Check first', not_eligible: 'Cannot bid' };
+TBA.then(async ({ profile, pf, rows, checks, demo }) => {
+  document.querySelector('#who').textContent = profile.name;
+  const status = (file, id) => {
+    const cs = checks[file].filter((c) => (id === 'other' ? !['deadline', 'turnover', 'experience', 'oem_turnover', 'past_performance', 'bis', 'local_content'].includes(c.id) : c.id === id));
+    return ['fail', 'review', 'exempt', 'pass'].find((s) => cs.some((c) => c.status === s));
+  };
+  const open = (pf.verdicts.eligible || 0) + (pf.verdicts.eligible_with_exemption || 0);
+  const fails = Object.fromEntries(COLS.map(([id]) => [id, rows.filter((r) => status(r.file, id) === 'fail').length]));
+  const maxFail = Math.max(...Object.values(fails));
+  let last = '';
+  const body = rows.map((r) => {
+    const w = when(r.end_date);
+    const g = r.verdict !== last ? `<tr class="g"><td colspan="12">${LABEL[r.verdict]}<span>${pf.verdicts[r.verdict]}</span></td></tr>` : '';
+    last = r.verdict;
+    return `${g}<tr class="${r.verdict === 'not_eligible' ? 'no' : ''}${r.file === DEMO && location.hash === '#tender' ? ' sel' : ''}">
+      <td class="t l"><b>${esc(r.item)}</b><span>${esc(r.buyer)}</span></td>
+      <td class="d r${w.days < 2 ? ' soon' : ''}">${w.date}<small>${w.days < 1 ? 'tomorrow' : `${w.days + 1} days`}</small></td>
+      <td class="w r">${inr(r.estimated_value, true) || '<span style="color:#c3c8cf">not stated</span>'}</td>
+      ${COLS.map(([id]) => `<td>${cell(status(r.file, id))}</td>`).join('')}
+      <td class="docs">${r.missing_docs ? `${r.missing_docs} to get` : 'all in hand'}</td>
+      <td class="v ${r.verdict}">${LABEL[r.verdict]}</td></tr>`;
+  }).join('');
+  document.querySelector('#app').innerHTML = `
+    <div class="head">
+      <div><h1><em>${open} of ${pf.n}</em> live tenders are open to this firm</h1><p>One row per tender, one column per condition. Read across to see what stops a bid, down to see which condition costs the most.</p></div>
+      <div class="legend"><span><span class="c pass">${ICON.pass}</span>Met</span><span><span class="c exempt">${ICON.exempt}</span>Waived for an MSE</span><span><span class="c review">${ICON.review}</span>Check by hand</span><span><span class="c fail">${ICON.fail}</span>Not met</span><span><span class="c na"></span>Not asked</span></div>
+    </div>
+    <table>
+      <thead><tr><th class="l">Tender</th><th class="r">Closes</th><th class="r">Worth</th>
+        ${COLS.map(([id, name]) => `<th>${name}<small class="${fails[id] ? 'bad' : ''}">${fails[id] ? `stops ${fails[id]}` : 'stops none'}</small><span class="meter"><i style="width:${(fails[id] / maxFail) * 100}%"></i></span></th>`).join('')}
+        <th>Documents</th><th class="l" style="padding-left:14px">Verdict</th></tr></thead>
+      <tbody>${body}</tbody>
+    </table>`;
+  if (location.hash !== '#tender') { document.body.dataset.ready = '1'; return; }
+  document.querySelector('tr.sel').scrollIntoView({ block: 'center' });
+  const f = demo.parsed.fields, w = when(f.end_date);
+  const ks = demo.result.checks.filter((c) => c.id !== 'deadline');
+  const first = ks.find((c) => c.status === 'fail');
+  document.body.insertAdjacentHTML('beforeend', `<aside class="drawer">
+    <span class="x">Close</span>
+    <span class="tag"><span class="c fail">${ICON.fail}</span>Cannot bid: ${ks.filter((c) => c.status === 'fail').length} conditions not met</span>
+    <h2>${esc(f.item_category)}</h2>
+    <p class="sub">${esc(f.organisation)}, ${esc(f.ministry)}</p>
+    <div class="facts"><div>${w.date}, ${w.days + 1} days<small>Closes</small></div><div>${f.quantity} units<small>Quantity</small></div><div>${inr(f.estimated_value)}<small>Worth about</small></div><div>${demo.result.documents.filter((d) => d.status === 'missing').length} to get<small>Documents</small></div></div>
+    ${ks.map((c) => `<div class="k${c === first ? ' on' : ''}"><span class="c ${c.status}">${ICON[c.status]}</span><div><b>${esc(c.name)}</b><span>${/\d/.test(c.required) && /\d/.test(c.company) ? `asks ${esc(c.required)}, the firm has ${esc(c.company)}` : esc(c.reason)}</span></div><a>p. ${c.page}</a></div>`).join('')}
+    <div class="page"><img src="/page/${DEMO}/${first.page}.png"><span class="cap">Page ${first.page} of ${demo.parsed.pages}, where the tender says it</span></div>
+  </aside>`);
+  const { rects } = await post('/api/locate', { file: DEMO, page: first.page, clause: first.clause });
+  const pg = document.querySelector('.page'), img = pg.querySelector('img');
+  const place = () => {
+    const top = Math.max(0, Math.min(...rects.map((r) => r[1])) * img.offsetHeight - 110);
+    img.style.marginTop = `-${top}px`;
+    pg.insertAdjacentHTML('beforeend', rects.map(([x0, y0, x1, y1]) => `<i class="hl" style="left:${x0 * 100}%;top:${y0 * img.offsetHeight - top}px;width:${(x1 - x0) * 100}%;height:${(y1 - y0) * img.offsetHeight}px"></i>`).join(''));
+    document.body.dataset.ready = '1';
+  };
+  img.complete ? place() : img.addEventListener('load', place);
+});
+</script>
+</body>
+</html>

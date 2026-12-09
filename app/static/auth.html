@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PakkaBid: Log in</title>
+<link rel="icon" type="image/svg+xml" href="/static/img/brand/icon.svg">
+<link rel="preload" href="/static/fonts/plex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/landing.css">
+<style>
+  body.cb { min-height: 100vh; display: grid; grid-template-rows: 48px 1fr; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: #fff; }
+  .cb-head { grid-column: 1 / -1; display: flex; align-items: center; padding: 0; background: #fff; border-bottom: 1px solid #e0e0e0; }
+  .side-art { background: #f4f4f4; color: #161616; padding: 64px; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; border-right: 1px solid #e0e0e0; }
+  .side-lockup { display: flex; flex-direction: column; gap: 8px; margin-bottom: 40px; }
+  .side-lockup img { height: 52px; width: auto; align-self: flex-start; }
+  .side-lockup span { font-size: 16px; color: #525252; }
+  .side-art .eyebrow { color: #0f62fe; }
+  .side-art h1 { font-size: clamp(32px, 3vw, 42px); font-weight: 300; line-height: 1.2; max-width: 18ch; margin-top: 16px; }
+  .side-art h1 em { font-style: normal; font-weight: 400; color: #0f62fe; }
+  .side-art p { color: #525252; margin-top: 16px; max-width: 46ch; font-size: 16px; line-height: 1.5; }
+  .side-art ul { list-style: none; padding: 0; margin: 32px 0 0; border-top: 1px solid #e0e0e0; max-width: 460px; }
+  .side-art li { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #e0e0e0; font-size: 14px; }
+  .side-art li::before { content: ""; width: 16px; height: 16px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1a7 7 0 100 14A7 7 0 008 1zm-1 10.1L4.5 8.6l.8-.8L7 9.5l3.7-3.7.8.8z' fill='%2324a148'/%3E%3C/svg%3E") center / 16px no-repeat; }
+  .side-art small { color: #6f6f6f; font-size: 12px; letter-spacing: 0.32px; }
+  .pane { display: grid; align-content: start; justify-items: start; padding: 64px; }
+  .box { width: min(400px, 100%); display: grid; gap: 24px; }
+  .box h2 { font-size: 32px; font-weight: 400; line-height: 1.25; }
+  .box .sub { color: #525252; margin-top: -16px; font-size: 14px; line-height: 1.43; padding-bottom: 24px; border-bottom: 1px solid #e0e0e0; }
+  .alt { color: #525252; font-size: 14px; }
+  .alt a { color: #0f62fe; }
+  .or { display: flex; align-items: center; gap: 16px; color: #6f6f6f; font-size: 12px; letter-spacing: 0.32px; }
+  .or::before, .or::after { content: ""; height: 1px; background: #e0e0e0; flex: 1; }
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 0; padding: 0; margin: 0; }
+  .roles legend { font-size: 12px; letter-spacing: 0.32px; color: #525252; margin-bottom: 8px; }
+  .role { display: grid; gap: 4px; padding: 16px; border: 1px solid #e0e0e0; background: #f4f4f4; cursor: pointer; position: relative; }
+  .role:has(input:checked) { border-color: #0f62fe; box-shadow: inset 0 0 0 1px #0f62fe; background: #fff; }
+  .role input { position: absolute; opacity: 0; }
+  .role:has(input:focus-visible) { outline: 2px solid #0f62fe; outline-offset: 2px; }
+  .role b { font-size: 14px; font-weight: 600; }
+  .role span { font-size: 12px; color: #525252; line-height: 1.33; letter-spacing: 0.32px; }
+  .demos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 860px) { body.cb { grid-template-columns: 1fr; } .side-art { display: none; } .pane { padding: 32px 16px; } }
+</style>
+</head>
+<body class="cb">
+<header class="cb-head"><a class="brand" href="/"><img class="brand-logo" src="/static/img/brand/logo.svg" alt="PakkaBid" width="96" height="26"></a></header>
+<section class="side-art">
+  <div>
+    <div class="side-lockup"><img src="/static/img/brand/logo.svg" alt="PakkaBid" width="192" height="52"><span>Know before you bid</span></div>
+    <span class="eyebrow">GeM tender eligibility</span>
+    <h1>Know in a minute if you <em>can bid</em> on a GeM tender.</h1>
+    <p>Every check comes with the page and the clause it was read from. Built for small firms that cannot afford to miss one line.</p>
+    <ul><li>GeM tenders for what you sell, pulled in every few hours</li><li>Every condition read clause by clause, with its page</li><li>A bid pack with your declarations, ready to sign</li><li>What would open more tenders for your firm</li></ul>
+  </div>
+  <small>IIM Mumbai BUILDATHON 2026. You review and submit every bid yourself.</small>
+</section>
+<main class="pane">
+  <form class="box" id="f" novalidate>
+    <div><h2 id="title">Log in</h2></div>
+    <p class="sub" id="sub">Welcome back. Your company profile is saved on your account.</p>
+    <div class="err" id="err" hidden></div>
+    <fieldset class="roles" id="roleRow" hidden><legend>What will you use PakkaBid for?</legend>
+      <label class="role"><input type="radio" name="role" value="bidder" checked><b>Bidding on tenders</b><span>A firm that sells on GeM. See which tenders you can bid on.</span></label>
+      <label class="role"><input type="radio" name="role" value="buyer"><b>Screening vendors</b><span>A buyer. Check who qualifies on your own tender.</span></label>
+    </fieldset>
+    <label class="field" id="nameRow" hidden><span>Your name</span><input name="name" autocomplete="name"></label>
+    <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+    <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
+    <button class="btn wide" type="submit" id="go">Log in</button>
+    <div class="or">or</div>
+    <div class="demos"><button class="btn ghost wide" type="button" id="demo">Demo: a bidding firm</button><button class="btn ghost wide" type="button" id="demoBuyer">Demo: a buyer</button></div>
+    <p class="alt" id="alt"></p>
+  </form>
+</main>
+<script>
+(() => {
+  const signup = location.pathname.startsWith('/signup');
+  const f = document.getElementById('f'), err = document.getElementById('err');
+  const next = new URLSearchParams(location.search).get('next') || '/app';
+  const safe = (u) => (u.startsWith('/') && !u.startsWith('//') ? u : '/app');
+  if (signup) {
+    document.title = 'PakkaBid: Sign up';
+    document.getElementById('title').textContent = 'Create your account';
+    document.getElementById('sub').textContent = 'Next we ask about your company, so every verdict is about your firm.';
+    document.getElementById('nameRow').hidden = false;
+    document.getElementById('roleRow').hidden = false;
+    if (new URLSearchParams(location.search).get('as') === 'buyer') f.querySelector('input[value=buyer]').checked = true;
+    document.getElementById('go').textContent = 'Create account';
+    f.password.autocomplete = 'new-password';
+    document.getElementById('alt').innerHTML = 'Already have an account? <a href="/login">Log in</a>';
+  } else {
+    document.getElementById('alt').innerHTML = 'New here? <a href="/signup">Create an account</a>';
+  }
+  const show = (m) => { err.textContent = m; err.hidden = !m; };
+  const post = async (path, body) => {
+    const r = await fetch(path, { method: 'POST', body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || `Server answered ${r.status}`);
+    return j;
+  };
+  const after = (me) => { location.href = me.user && me.user.onboarded === false ? '/onboarding' : safe(next); };
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault(); show('');
+    const email = f.email.value.trim(), password = f.password.value;
+    if (signup && !f.name.value.trim()) return show('Please give your name.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return show('Please give a valid email address.');
+    if (password.length < 8) return show('The password needs at least 8 characters.');
+    try {
+      const me = signup ? await post('/api/signup', { name: f.name.value.trim(), email, password, role: f.querySelector('input[name=role]:checked').value }) : await post('/api/login', { email, password });
+      signup ? (location.href = '/onboarding') : after(me);
+    } catch (x) { show(x.message); }
+  });
+  const demo = (email, to) => async () => {
+    try { await post('/api/login', { email, password: 'demo1234' }); location.href = to; }
+    catch (x) { show(x.message); }
+  };
+  document.getElementById('demo').addEventListener('click', demo('demo@tenderbid.local', '/app'));
+  document.getElementById('demoBuyer').addEventListener('click', demo('buyer-demo@tenderbid.local', '/app#/screen'));
+})();
+</script>
+</body>
+</html>

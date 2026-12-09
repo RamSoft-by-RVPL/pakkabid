@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PakkaBid: Know before you bid</title>
+<meta name="description" content="PakkaBid reads a GeM bid against your company and says if you can bid, with the page and clause behind every check.">
+<link rel="icon" type="image/svg+xml" href="/static/img/brand/icon.svg">
+<link rel="preload" href="/static/fonts/plex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/landing.css">
+</head>
+<body class="landing cb">
+
+<header class="l-nav" id="top">
+  <div class="l-wrap l-nav-in">
+    <a class="brand" href="/"><img class="brand-logo" src="/static/img/brand/logo.svg" alt="PakkaBid" width="96" height="26"></a>
+    <nav class="l-links" aria-label="Sections"><a href="#problem">The problem</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#compare">Compare</a><a href="#real">What is real</a><a href="#team">Team</a></nav>
+    <div class="l-nav-cta"><a class="l-login" href="/login">Log in</a><a class="btn" href="/signup">Get started</a></div>
+  </div>
+</header>
+
+<section class="l-hero">
+  <div class="l-wrap l-hero-in">
+    <div class="l-hero-copy">
+      <div class="l-lockup"><img src="/static/img/brand/logo.svg" alt="PakkaBid" width="192" height="52"><span>Know before you bid</span></div>
+      <span class="l-badge">GeM tender eligibility &nbsp;/&nbsp; IIM Mumbai BUILDATHON 2026</span>
+      <h1>Small firms skip GeM tenders. <em>We read the fine print</em> so you can bid.</h1>
+      <p class="l-sub">PakkaBid checks a Government e-Marketplace bid against your company and tells you if you can bid, with the page and clause behind every check. Then it lists the documents to arrange and prepares a bid pack for you to sign.</p>
+      <div class="l-ctas">
+        <button class="btn l-big" type="button" data-demo>Try the demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.3 3.3l-.7.7 3.5 3.5H2v1h10.1l-3.5 3.5.7.7L14 8z" fill="currentColor"/></svg></button>
+        <a class="btn ghost l-big" href="/signup">Get started <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.3 3.3l-.7.7 3.5 3.5H2v1h10.1l-3.5 3.5.7.7L14 8z" fill="currentColor"/></svg></a>
+      </div>
+      <p class="l-demo-err" id="demoErr" hidden></p>
+      <ul class="l-ticks">
+        <li>No AI in the verdict, only plain rules</li>
+        <li>Every check cites its page</li>
+        <li>You submit the bid, never the tool</li>
+      </ul>
+    </div>
+
+    <div class="l-visual" aria-label="A real GeM tender, read for the sample firm">
+      <div class="mock" id="mock">
+        <div class="mock-v tone-wv">
+          <span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 1.800l5 2v3.900c0 3-2.100 5.300-5 6.500-2.900-1.200-5-3.500-5-6.500V3.800z"/><path d="M5.800 8.200l1.600 1.600 2.900-3.300"/></svg></span>
+          <div><b>You can bid on this one, on a waiver</b><span id="mockItem">Reading a live tender</span></div>
+        </div>
+        <div class="mock-seg" id="mockSeg"></div>
+        <div class="mock-rows" id="mockRows">
+          <div class="mock-row sk"></div><div class="mock-row sk"></div><div class="mock-row sk"></div>
+        </div>
+        <div class="mock-foot"><span class="btn">Download the bid pack</span></div>
+      </div>
+      <div class="float f-donut" id="fDonut" hidden>
+        <div class="mini-donut"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#e0e0e0" stroke-width="6"/><circle id="fArc" cx="22" cy="22" r="18" fill="none" stroke="#24a148" stroke-width="6" stroke-dasharray="0 200"/></svg></div>
+        <div><b id="fOpen"></b><span id="fOpenLine"></span></div>
+      </div>
+      <div class="float f-docs" id="fDocs" hidden>
+        <span class="eyebrow">Documents</span>
+        <b id="fDocsN"></b>
+        <span class="prog"><i id="fDocsBar"></i></span>
+        <span class="f-emd" id="fEmd"></span>
+      </div>
+      <p class="l-cap" id="mockCap"></p>
+    </div>
+  </div>
+</section>
+
+<section class="l-sec" id="problem">
+  <div class="l-wrap">
+    <div class="l-head reveal">
+      <span class="eyebrow">The problem</span>
+      <h2>Every GeM bid is its own PDF. One missed clause and the bid is rejected.</h2>
+      <p>A small firm has no tender desk. Each bid has to be read line by line for turnover, experience, deposits, certificates and the buyer's own terms. So good tenders go by unread. These figures come from the live tenders the tool reads today.</p>
+    </div>
+    <div class="l-stats" id="probStats">
+      <div class="stat reveal"><b><span data-n="n"></span></b><p>live GeM goods tenders, downloaded on 6 Dec 2026 and closing <span data-t="closing"></span></p></div>
+      <div class="stat reveal"><b><span data-n="pages.min"></span> to <span data-n="pages.max"></span></b><p>pages in each bid PDF, <span data-n="pages.total"></span> pages across all of them</p></div>
+      <div class="stat reveal"><b><span data-n="terms_files"></span><small> of <span data-n="n"></span></small></b><p>point to a separate terms file from the buyer that is not inside the PDF. The tool fetched and read <span data-n="terms_files_read"></span> of them; <span data-n="terms_files_unread"></span> could not be read and get a warning</p></div>
+      <div class="stat reveal"><b><span data-n="clauses.total"></span></b><p>extra clauses written in by buyers, <span data-t="clauses.avg"></span> per tender on average</p></div>
+      <div class="stat reveal"><b><span data-n="extended"></span><small> of <span data-n="n"></span></small></b><p>had the closing date moved on GeM after the PDF was made, so the PDF shows the old date</p></div>
+      <div class="stat reveal"><b><span data-n="emd.n"></span><small> of <span data-n="n"></span></small></b><p>ask for a deposit with the bid, <span data-t="emd.total"></span> in all</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="l-sec l-how" id="how">
+  <div class="l-wrap">
+    <div class="l-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>From a tender PDF to a bid you can sign, in four steps.</h2>
+    </div>
+    <ol class="l-steps">
+      <li class="reveal"><span class="num">1</span><h3>Tell us about your firm</h3><p>Sign up and answer four short steps: your MSE or startup status, turnover and experience, the documents you hold, and the details for declarations.</p></li>
+      <li class="reveal"><span class="num">2</span><h3>Pick a tender</h3><p>Start from the <span data-n="n"></span> live tenders sorted by closing day, or drop in any GeM bid PDF.</p></li>
+      <li class="reveal"><span class="num">3</span><h3>Read the verdict</h3><p>Can bid, waiver, check first or cannot bid, with the page and the clause behind each check.</p></li>
+      <li class="reveal"><span class="num">4</span><h3>Prepare and submit</h3><p>Download the bid pack, sign the declarations and submit on GeM yourself. The tool never files a bid.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="l-sec" id="features">
+  <div class="l-wrap">
+    <div class="l-head reveal">
+      <span class="eyebrow">Features</span>
+      <h2>Everything a small firm needs to decide, and nothing it has to trust blindly.</h2>
+    </div>
+
+    <div class="feat reveal">
+      <div class="feat-copy"><span class="tag">Verdict</span><h3>A verdict with the clause behind it</h3>
+        <p>Each condition reads as "Asks X, you have Y" with its status. Click the page number and the tender page opens with the words marked, so you can check the tool yourself.</p>
+        <ul><li>Four verdicts, each with a word and a colour</li><li>MSE and startup waivers applied where the bid allows them</li><li>Things that get a bid rejected, listed first</li></ul></div>
+      <div class="feat-vis vis-clause">
+        <div class="paper"><span class="pl w80"></span><span class="pl w60"></span><span class="pl w90"></span><span class="pl hl" id="clauseLine"></span><span class="pl w70"></span><span class="pl w85"></span><span class="pl w40"></span><span class="pg" id="clausePage">p. 1</span></div>
+        <div class="callout" id="clauseCall"><b>Past experience</b><span>Asks 3 years, you have 2 years</span><span class="chip wv">Waived</span></div>
+      </div>
+    </div>
+
+    <div class="feat flip reveal">
+      <div class="feat-copy"><span class="tag">Checklist</span><h3>A document checklist that keeps up</h3>
+        <p>The tool lists every document the bid asks for and marks the ones your firm already holds. Tick one when it is in hand and the verdict is worked out again.</p>
+        <ul><li>Documents from the bid and from the buyer's own terms</li><li>Saved to your company profile</li></ul></div>
+      <div class="feat-vis vis-docs"><div class="docs-mock" id="docsMock"></div></div>
+    </div>
+
+    <div class="feat reveal">
+      <div class="feat-copy"><span class="tag">Bid pack</span><h3>A bid pack ready to sign</h3>
+        <p>One printable PDF: the eligibility report with every page cited, and the declarations the bid needs, filled in from your profile. Anything the profile does not say is left as a marked blank to fill by hand.</p>
+        <ul><li>Every pack you make is kept in your account</li><li>A person reviews, signs and submits</li></ul></div>
+      <div class="feat-vis vis-pack">
+        <div class="sheetm s2"><span class="h">Declaration</span><span class="pl w80"></span><span class="pl w60"></span><span class="pl w70"></span><span class="sig">Signature <u></u></span></div>
+        <div class="sheetm s1"><span class="h">Eligibility report</span><span class="row-m"><i class="go"></i><span class="pl w60"></span><em>p. 1</em></span><span class="row-m"><i class="wv"></i><span class="pl w50"></span><em>p. 1</em></span><span class="row-m"><i class="go"></i><span class="pl w70"></span><em>p. 2</em></span><span class="row-m"><i class="rv"></i><span class="pl w40"></span><em>p. 3</em></span><span class="blank">Blank to fill by hand <u></u></span></div>
+      </div>
+    </div>
+
+    <div class="feat flip reveal">
+      <div class="feat-copy"><span class="tag">Open more</span><h3>See what would open more tenders</h3>
+        <p>The rules run again on every live tender with one thing changed: Udyam registration, DPIIT recognition or a BIS licence. You see how many more tenders each step opens, and which ones.</p>
+        <ul><li>Nothing is estimated: every count is a re-run of the rules</li><li>Tenders lost on just one condition, grouped by it</li></ul></div>
+      <div class="feat-vis vis-ladder">
+        <div class="lad-big"><b id="ladGain"></b><span id="ladLine"></span></div>
+        <div class="lad-track" id="ladTrack"><span class="today"></span><span class="step"></span></div>
+        <div class="lad-keys" id="ladKeys"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="l-band" id="live">
+  <div class="l-wrap">
+    <div class="l-head reveal">
+      <span class="eyebrow">Live from the engine</span>
+      <h2>These numbers were worked out when this page opened.</h2>
+      <p id="liveNote">Fetched from the app's own API, not typed in.</p>
+    </div>
+    <div class="l-live">
+      <div class="lv reveal"><b data-n="n"></b><span>tenders read</span></div>
+      <div class="lv reveal"><b data-n="pages.total"></b><span>pages read</span></div>
+      <div class="lv reveal"><b data-n="terms_files_read"></b><span>buyer terms files fetched and read</span></div>
+      <div class="lv reveal"><b><span data-n="demo.can"></span><small> of <span data-n="n"></span></small></b><span>open to the sample MSE firm</span></div>
+      <div class="lv reveal"><b data-n="demo.exempt_emd_rupees" data-money></b><span>deposits waived for that firm</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="l-sec l-compare" id="compare">
+  <div class="l-wrap">
+    <div class="l-head reveal">
+      <span class="eyebrow">How we are different</span>
+      <h2>Other tools find tenders. We show why you can or cannot bid.</h2>
+      <p>What each option says it does, from its own pages. Where a product does not say, we write "not stated" instead of guessing.</p>
+    </div>
+    <p class="cmp-hint">Swipe the table sideways to see every column.</p>
+    <div class="cmp-wrap reveal" tabindex="0" role="region" aria-label="Comparison with other tender tools">
+      <table class="cmp">
+        <thead><tr><th scope="col">Option</th><th scope="col">Clause behind every check</th><th scope="col">Bid pack with declarations</th><th scope="col">What would open more tenders</th><th scope="col">No AI in the verdict</th><th scope="col">Runs on your machine</th><th scope="col">Reads the buyer's attached terms file</th><th scope="col">Price</th></tr></thead>
+        <tbody><tr class="us"><th scope="row"><b>PakkaBid</b><span>Reads the bid PDF against your firm</span></th><td><span class="ck y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm-1 10.1L4.5 8.6l.8-.8L7 9.5l3.7-3.7.8.8z" fill="currentColor"/></svg>Yes</span></td><td><span class="ck y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm-1 10.1L4.5 8.6l.8-.8L7 9.5l3.7-3.7.8.8z" fill="currentColor"/></svg>Yes</span></td><td><span class="ck y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm-1 10.1L4.5 8.6l.8-.8L7 9.5l3.7-3.7.8.8z" fill="currentColor"/></svg>Yes</span></td><td><span class="ck y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm-1 10.1L4.5 8.6l.8-.8L7 9.5l3.7-3.7.8.8z" fill="currentColor"/></svg>Yes</span></td><td><span class="ck y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm-1 10.1L4.5 8.6l.8-.8L7 9.5l3.7-3.7.8.8z" fill="currentColor"/></svg>Yes</span></td><td><span class="ck y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm-1 10.1L4.5 8.6l.8-.8L7 9.5l3.7-3.7.8.8z" fill="currentColor"/></svg>Yes, with OCR for scans</span></td><td><b>Free to try</b><span>Planned: Rs 249 a bid pack</span></td></tr><tr><th scope="row"><b>BidAssist</b><span>Tender search, alerts and a go/no-go check</span></th><td><span class="ck u">Not stated</span></td><td><span class="ck u">Not stated</span></td><td><span class="ck u">Not stated</span></td><td><span class="ck u">Not stated</span></td><td><span class="ck u">Not stated</span></td><td><span class="ck u">Not stated</span></td><td><b>Rs 299 a tender</b><span>or Rs 5,000 for 2 years</span></td></tr><tr><th scope="row"><b>Grovia Tender</b><span>AI bid workspace with eligibility review</span></th><td><span class="ck u">Not stated</span></td><td><span class="ck u">Not stated</span></td><td><span class="ck u">Not stated</span></td><td><span class="ck x"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm2.7 9.1l-.8.8L8 8.8 5.9 10.9l-.8-.8L7.2 8 5.1 5.9l.8-.8L8 7.2l2.1-2.1.8.8L8.8 8z" fill="currentColor"/></svg>Uses AI</span></td><td><span class="ck u">Not stated</span></td><td><span class="ck u">Not stated</span></td><td><b>Rs 3,999 a month</b></td></tr><tr><th scope="row"><b>GeM Bid Copilot</b><span>On Apify: eligible or not, plus a bid pack</span></th><td><span class="ck y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm-1 10.1L4.5 8.6l.8-.8L7 9.5l3.7-3.7.8.8z" fill="currentColor"/></svg>Page per decision</span></td><td><span class="ck y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm-1 10.1L4.5 8.6l.8-.8L7 9.5l3.7-3.7.8.8z" fill="currentColor"/></svg>Yes</span></td><td><span class="ck u">Not stated</span></td><td><span class="ck x"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm2.7 9.1l-.8.8L8 8.8 5.9 10.9l-.8-.8L7.2 8 5.1 5.9l.8-.8L8 7.2l2.1-2.1.8.8L8.8 8z" fill="currentColor"/></svg>Uses AI</span></td><td><span class="ck x"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm2.7 9.1l-.8.8L8 8.8 5.9 10.9l-.8-.8L7.2 8 5.1 5.9l.8-.8L8 7.2l2.1-2.1.8.8L8.8 8z" fill="currentColor"/></svg>Runs on Apify cloud</span></td><td><span class="ck u">Not stated</span></td><td><b>Per run, in dollars</b></td></tr><tr><th scope="row"><b>Consultants</b><span>A person reads the PDF and files the bid</span></th><td><span class="ck u">Not stated</span></td><td><span class="ck y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm-1 10.1L4.5 8.6l.8-.8L7 9.5l3.7-3.7.8.8z" fill="currentColor"/></svg>They file for you</span></td><td><span class="ck u">Not stated</span></td><td><span class="ck y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm-1 10.1L4.5 8.6l.8-.8L7 9.5l3.7-3.7.8.8z" fill="currentColor"/></svg>Read by hand</span></td><td><span class="ck x"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm2.7 9.1l-.8.8L8 8.8 5.9 10.9l-.8-.8L7.2 8 5.1 5.9l.8-.8L8 7.2l2.1-2.1.8.8L8.8 8z" fill="currentColor"/></svg>You send your papers</span></td><td><span class="ck u">Not stated</span></td><td><b>Rs 10,000 for 7 bids</b><span>Vakil Adda</span></td></tr></tbody>
+      </table>
+    </div>
+    <p class="cmp-note">Sources: bidassist.com/pricing, groviatender.com/pricing, the GeM Bid Copilot page on Apify, Vakil Adda. Checked by the team in Dec 2026.</p>
+  </div>
+</section>
+
+<section class="l-sec" id="real">
+  <div class="l-wrap">
+    <div class="l-head reveal">
+      <span class="eyebrow">What is real</span>
+      <h2>Honest about what the tool does and does not do.</h2>
+    </div>
+    <div class="l-real">
+      <article class="reveal"><span class="chip go">Real</span><h3>The tenders and the rules</h3><p><span data-n="n"></span> live GeM goods bids downloaded from bidplus.gem.gov.in on 6 Dec 2026, the closing dates from the live GeM listing, every clause quoted with its page, and the parser and rules that read them.</p></article>
+      <article class="reveal"><span class="chip rv">Examples</span><h3>The company profiles</h3><p>The sample firms, including the demo account's firm, are fictional examples, not real companies. Sign up and enter your own firm to see your own verdicts.</p></article>
+      <article class="reveal"><span class="chip">Not done</span><h3>Filing the bid</h3><p>A person reviews the verdict and the pack, signs and submits on GeM. The tenders are a sample of bids closing <span data-t="closing"></span>, not all of GeM.</p></article>
+    </div>
+    <div class="l-scope reveal">
+      <div>
+        <h3><span class="chip go">Built</span> Working in the demo today</h3>
+        <ul>
+          <li>Reads any standard GeM goods bid PDF, cell by cell, no AI; every field keeps its page</li>
+          <li>Verdict per condition (met, not met, waived, check first) with MSE and startup waivers</li>
+          <li>Flags the buyer's extra terms written inside the PDF</li>
+          <li>Fetches the buyer's separate terms file from the link in the bid and reads it, with OCR for scanned files (<span data-n="terms_files_read"></span> of <span data-n="terms_files"></span> read; the rest get a warning)</li>
+          <li>Document checklist and a printable bid pack with pre-filled declarations</li>
+          <li>"Open more": which one change (for example a BIS licence) opens the most tenders</li>
+          <li>Accounts, a 4-step company setup, and upload of your own tender PDF</li>
+          <li>Your tenders come from what you sell: new GeM bids for your products or services are pulled in every few hours, and you can search GeM yourself</li>
+          <li>A firm can describe itself in its own words; the profile is filled from it by fixed rules, and the firm checks every line</li>
+          <li>For buyers: screen the vendors on a tender, each against every condition, with the reason in words</li>
+        </ul>
+      </div>
+      <div>
+        <h3><span class="chip">Not built yet</span> Planned, not in the demo</h3>
+        <ul>
+          <li>Alerts by email or WhatsApp when a new tender fits your firm; today you see them when you open the app</li>
+          <li>BOQ bids and the item specifications in custom bids. Service bids are read with the same rules as goods, but were checked on fewer examples</li>
+          <li>Reading GeM depends on its public bid pages; if GeM changes them or limits automated access, fetching stops until it is fixed</li>
+        </ul>
+      </div>
+    </div>
+    <div class="l-scope reveal">
+      <div>
+        <h3><span class="chip go">Checked</span> How we know it is right</h3>
+        <ul>
+          <li><span id="testCount">Over 200</span> automated tests run on every change</li>
+          <li>A second reader, written separately, read the same 14 fields from all 60 PDFs and agreed with ours on 840 of 840 values</li>
+          <li>Both readers use the same PDF text, so that shows the parser is consistent. A person also checked by hand: Jinshri and Abhishek compared 120 fields in 10 PDFs with the pages, and all 120 matched</li>
+          <li>Verdict check: on 20 tender and firm pairs the verdict was right 20 of 20 times, and 67 of 68 conditions. The labels for this check were written by an AI assistant from the PDF pages, not yet checked by a person, so it is not a hand check</li>
+        </ul>
+      </div>
+      <div>
+        <h3><span class="chip rv">Plan</span> Who would use it and why</h3>
+        <ul>
+          <li>The owner of a small MSE firm with no tender desk, or a CA who files GeM bids for several MSE clients</li>
+          <li>Planned price Rs 249 a bid pack. A consultant charges about Rs 1,400 a bid (Rs 10,000 for 7 bids, Vakil Adda); BidAssist charges Rs 299 a tender</li>
+          <li>Not yet tried with paying users; the price and the demand still have to be tested with real firms</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="l-sec l-team" id="team">
+  <div class="l-wrap">
+    <div class="l-head reveal">
+      <span class="eyebrow">Team</span>
+      <h2>Four of us, for the IIM Mumbai BUILDATHON 2026.</h2>
+    </div>
+    <div class="l-people">
+      <article class="reveal"><span class="av">HB</span><h3>Harsh Bajpai</h3><p>Parser, rules and the app</p></article>
+      <article class="reveal"><span class="av">MB</span><h3>Manas Bharadia</h3><p>Bid pack PDF, what-if module, integration and design</p></article>
+      <article class="reveal"><span class="av">J</span><h3>Jinshri</h3><p>Research, hand check and deck</p></article>
+      <article class="reveal"><span class="av">A</span><h3>Abhishek</h3><p>Research, hand check and deck</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="l-sec l-end">
+  <div class="l-wrap">
+    <div class="l-cta reveal">
+      <div><h2>Check your first tender.</h2><p>Make an account, tell us about your firm and see which live GeM tenders you can bid on.</p></div>
+      <div class="l-ctas"><button class="btn l-big" type="button" data-demo>Try the demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.3 3.3l-.7.7 3.5 3.5H2v1h10.1l-3.5 3.5.7.7L14 8z" fill="currentColor"/></svg></button><a class="btn ghost l-big" href="/signup">Get started <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.3 3.3l-.7.7 3.5 3.5H2v1h10.1l-3.5 3.5.7.7L14 8z" fill="currentColor"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="l-foot">
+  <div class="l-wrap l-foot-in">
+    <div><a class="brand" href="/"><img class="brand-logo" src="/static/img/brand/logo-on-dark.svg" alt="PakkaBid" width="96" height="26"></a>
+      <p>Built for the IIM Mumbai BUILDATHON, 6 Dec 2026. Tender data from bidplus.gem.gov.in, downloaded on 6 Dec 2026. Company profiles are fictional examples. A person reviews and submits every bid.</p></div>
+    <nav aria-label="Footer"><a href="/login">Log in</a><a href="/signup">Sign up</a><button type="button" class="link" data-demo>Try the demo</button><a href="#top">Back to top</a></nav>
+  </div>
+</footer>
+
+<script src="/static/landing.js"></script>
+</body>
+</html>

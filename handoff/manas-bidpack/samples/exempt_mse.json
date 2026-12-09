@@ -1,0 +1,374 @@
+{
+ "parsed": {
+  "bid_no": "GEM/2026/B/8333684",
+  "file": "GEM-2026-B-8333684.pdf",
+  "pages": 9,
+  "fields": {
+   "end_date": "2026-12-10T18:00:00",
+   "opening_date": "2026-12-11T18:00:00",
+   "validity_days": 180,
+   "ministry": "Gujarat",
+   "department": "Forests And Environment Department Gujarat",
+   "organisation": "N/a",
+   "office": "Ccf Vadodara",
+   "quantity": 750000,
+   "item_category": "Compostable Nursery Bags (V2) (Q3)",
+   "oem_turnover_lakh": 10,
+   "min_turnover_lakh": 5,
+   "experience_years": 3,
+   "turnover_basis": "To be verified by the buyer at the time of technical evaluation",
+   "mse_relaxation": "experience_and_turnover",
+   "startup_relaxation": "experience_and_turnover",
+   "documents_required": [
+    "Experience Criteria",
+    "Past Performance",
+    "Bidder Turnover",
+    "Certificate (Requested in ATC)",
+    "OEM Authorization Certificate",
+    "OEM Annual Turnover",
+    "Additional Doc 1 (Requested in ATC)",
+    "Additional Doc 2 (Requested in ATC)",
+    "Additional Doc 3 (Requested in ATC)",
+    "Additional Doc 4 (Requested in ATC)"
+   ],
+   "past_performance_pct": 80,
+   "ra_enabled": true,
+   "bid_type": "Two Packet Bid",
+   "estimated_value": 1000000,
+   "evaluation_method": "Total value wise evaluation",
+   "emd_amount": 30000,
+   "epbg_pct": 5,
+   "epbg_months": 6,
+   "mii_only_local": true,
+   "mii_reserved": null,
+   "mii_purchase_pref": true,
+   "mse_purchase_pref": true,
+   "bis_required": null,
+   "warranty": null,
+   "inspection_required": false,
+   "delivery_days": 30,
+   "local_content_class1_pct": 50,
+   "local_content_class2_pct": 20,
+   "dated": "2026-11-30"
+  },
+  "sources": {
+   "end_date": {
+    "page": 1,
+    "label": "Bid End Date/Time",
+    "text": "10-12-2026 18:00:00"
+   },
+   "opening_date": {
+    "page": 1,
+    "label": "Bid Opening Date/Time",
+    "text": "11-12-2026 18:00:00"
+   },
+   "validity_days": {
+    "page": 1,
+    "label": "Bid Offer Validity (From End Date)",
+    "text": "180 (Days)"
+   },
+   "ministry": {
+    "page": 1,
+    "label": "Ministry/State Name",
+    "text": "Gujarat"
+   },
+   "department": {
+    "page": 1,
+    "label": "Department Name",
+    "text": "Forests And Environment Department Gujarat"
+   },
+   "organisation": {
+    "page": 1,
+    "label": "Organisation Name",
+    "text": "N/a"
+   },
+   "office": {
+    "page": 1,
+    "label": "Office Name",
+    "text": "Ccf Vadodara"
+   },
+   "quantity": {
+    "page": 1,
+    "label": "Total Quantity",
+    "text": "750000"
+   },
+   "item_category": {
+    "page": 1,
+    "label": "Item Category",
+    "text": "Compostable Nursery Bags (V2) (Q3)"
+   },
+   "min_turnover_lakh": {
+    "page": 1,
+    "label": "Minimum Average Annual Turnover of the bidder (For the last 3 Financial Years)",
+    "text": "5 Lakh (s)"
+   },
+   "oem_turnover_lakh": {
+    "page": 1,
+    "label": "OEM Average Turnover (Last 3 Years)",
+    "text": "10 Lakh (s)"
+   },
+   "experience_years": {
+    "page": 1,
+    "label": "Years of Past Experience Required for same/similar service",
+    "text": "3 Year (s)"
+   },
+   "turnover_basis": {
+    "page": 1,
+    "label": "Turnover eligibility criteria",
+    "text": "To be verified by the buyer at the time of technical evaluation"
+   },
+   "mse_relaxation": {
+    "page": 1,
+    "label": "MSE Relaxation for Years Of Experience and Turnover",
+    "text": "Yes | Complete"
+   },
+   "startup_relaxation": {
+    "page": 1,
+    "label": "Startup Relaxation for Years Of Experience and Turnover",
+    "text": "Yes | Complete"
+   },
+   "documents_required": {
+    "page": 2,
+    "label": "Document required from seller",
+    "text": "Experience Criteria,Past Performance,Bidder Turnover,Certificate (Requested in ATC),OEM Authorization Certificate,OEM Annual Turnover,Additional Doc 1 (Requested in ATC),Additional Doc 2 (Requested in ATC),Additional Doc 3 (Requested in ATC),Additional Doc 4 (Requested in ATC) *In case any bidder is seeking exemption from Experience / Turnover Criteria, the supporting documents to prove his eligibility for exemption must be uploaded for evaluation by the buyer"
+   },
+   "past_performance_pct": {
+    "page": 2,
+    "label": "Past Performance",
+    "text": "80 %"
+   },
+   "ra_enabled": {
+    "page": 2,
+    "label": "Bid to RA enabled",
+    "text": "Yes"
+   },
+   "bid_type": {
+    "page": 2,
+    "label": "Type of Bid",
+    "text": "Two Packet Bid"
+   },
+   "inspection_required": {
+    "page": 2,
+    "label": "Inspection Required (By Empanelled Inspection Authority / Agencies pre-registered with GeM)",
+    "text": "No"
+   },
+   "estimated_value": {
+    "page": 2,
+    "label": "Estimated Bid Value",
+    "text": "1000000"
+   },
+   "evaluation_method": {
+    "page": 2,
+    "label": "Evaluation Method",
+    "text": "Total value wise evaluation"
+   },
+   "emd_amount": {
+    "page": 3,
+    "label": "EMD Amount",
+    "text": "30000"
+   },
+   "epbg_pct": {
+    "page": 3,
+    "label": "ePBG Percentage(%)",
+    "text": "5.00"
+   },
+   "epbg_months": {
+    "page": 3,
+    "label": "Duration of ePBG required (Months).",
+    "text": "6"
+   },
+   "mii_purchase_pref": {
+    "page": 3,
+    "label": "MII Purchase Preference",
+    "text": "Yes"
+   },
+   "mii_only_local": {
+    "page": 4,
+    "label": "Allow participation only from Class 1/Class 2 local suppliers as per the Public procurement(Preference to Make-in-india) order 2017 date 16.09.2020(as amended and applicable time to time)",
+    "text": "Yes, in compliance with the MII ORDER : DPIIT Order(as amended and applicable time to time)"
+   },
+   "mse_purchase_pref": {
+    "page": 4,
+    "label": "MSE Purchase Preference",
+    "text": "Yes"
+   },
+   "delivery_days": {
+    "page": 7,
+    "label": "Delivery Days",
+    "text": "30"
+   }
+  },
+  "clauses": {
+   "min_turnover_lakh": {
+    "page": 4,
+    "text": "5. The minimum average annual financial turnover of the bidder during the last three years, ending on 31st March of the previous financial year, should be as indicated above in the bid document. Documentary evidence in the form of certified Audited Balance Sheets of relevant periods or a certificate from the Chartered Accountant / Cost Accountant indicating the turnover details for the relevant period shall be uploaded with the bid. In case the date of constitution / incorporation of the bidder is less than 3-year-old, the average turnover in respect of the completed financial years after the date of constitution shall be taken into account for this criteria."
+   },
+   "oem_turnover_lakh": {
+    "page": 4,
+    "text": "7. OEM Turn Over Criteria: The minimum average annual financial turnover of the OEM of the offered product 4 / 9 during the last three years, ending on 31st March of the previous financial year, should be as indicated in the bid document. Documentary evidence in the form of certified Audited Balance Sheets of relevant periods or a certificate from the Chartered Accountant / Cost Accountant indicating the turnover details for the relevant period shall be uploaded with the bid. In case the date of constitution / incorporation of the OEM is less than 3 year old, the average turnover in respect of the completed financial years after the date of constitution shall be taken into account for this c"
+   },
+   "experience_years": {
+    "page": 4,
+    "text": "6. Experience Criteria: In respect of the filter applied for experience criteria, the Bidder or its OEM of the product offered in the bid {themselves or through reseller(s)} should have regularly, manufactured and supplied same or similar Category Products to any Central / State Govt Organization / PSU for number of Financial years as indicated above in the bid document before the bid opening date. Copies of relevant contracts and delivery acceptance certificates like CRAC to be submitted along with bid in support of having supplied some quantity during each of the Financial year. In case of bunch bids, the category of primary product having highest value should meet this criterion."
+   },
+   "past_performance_pct": {
+    "page": 5,
+    "text": "11. Past Performance: The Bidder or its OEM {themselves or through re-seller(s)} should have supplied same or similar Category Products for 80% of bid quantity, in at least one of the last three Financial years before the bid opening date to any Central / State Govt Organization / PSU. Copies of relevant contracts (proving supply of cumulative order quantity in any one financial year) to be submitted along with bid in support of quantity supplied in the relevant Financial year. In case of bunch bids, the category related to primary product having highest bid value should meet this criterion."
+   },
+   "mse_relaxation": {
+    "page": 4,
+    "text": "1. If the bidder is a Micro or Small Enterprise as per latest orders issued by Ministry of MSME, the bidder shall be relaxed from the eligibility criteria of \"Experience Criteria\" as defined above subject to meeting of quality and technical specifications. The bidder seeking Relaxation from Experience Criteria, shall upload the supporting documents to prove his eligibility for Relaxation."
+   },
+   "startup_relaxation": {
+    "page": 4,
+    "text": "3. If the bidder is a DPIIT registered Startup, the bidder shall be relaxed from the the eligibility criteria of \"Experience Criteria\" as defined above subject to their meeting of quality and technical specifications. The bidder seeking Relaxation from Experience Criteria, shall upload the supporting documents to prove his eligibility for Relaxation."
+   },
+   "emd_amount": {
+    "page": 3,
+    "text": "EMD EXEMPTION: The bidder seeking EMD exemption, must submit the valid supporting document for the relevant category as per GeM GTC with the bid. Under MSE category, only manufacturers for goods and Service Providers for Services are eligible for exemption from EMD. Traders are excluded from the purview of this Policy."
+   },
+   "mii_only_local": {
+    "page": 5,
+    "text": "8. Preference to Make In India products (For bids < 200 Crore):Preference shall be given to Class 1 local supplier as defined in public procurement (Preference to Make in India), Order 2017 as amended from time to time and its subsequent Orders/Notifications issued by concerned Nodal Ministry for specific Goods/Products. The minimum local content to qualify as a Class 1 local supplier is denoted in the bid document. If the bidder wants to avail the Purchase preference, the bidder must upload a certificate from the OEM regarding the percentage of the local content and the details of locations at which the local value addition is made along with their bid, failing which no purchase preference"
+   },
+   "mse_purchase_pref": {
+    "page": 5,
+    "text": "9. Purchase preference to Micro and Small Enterprises (MSEs): Purchase preference will be given to MSEs having valid Udyam Certificate and whose credentials are validated online through Udyam Registration portal as defined in Public Procurement Policy for Micro and Small Enterprises (MSEs) Order, 2012 dated 23.03.2012 issued by Ministry of Micro, Small and Medium Enterprises and its subsequent Orders/Notifications issued by concerned Ministry. If the bidder wants to avail themselves of the Purchase preference, the bidder must be the manufacturer / OEM of the offered product on GeM. In respect of bid for Services, the bidder must be the Service provider of the offered Service. Traders are exc"
+   }
+  },
+  "atc": [
+   {
+    "n": 1,
+    "heading": "Generic",
+    "text": "OPTION CLAUSE: The Purchaser reserves the right to increase or decrease the quantity to be ordered up to 25 percent of bid quantity at the time of placement of contract. The purchaser also reserves the right to increase the ordered quantity up to 25% of the contracted quantity during the currency of the contract at the contracted rates. The delivery period of quantity shall commence from the last date of original delivery order and in cases where option clause is exercised during the extended delivery period the additional time shall commence from the last date of extended delivery period. The additional delivery time shall be (Increased quantity ÷ Original quantity) × Original delivery period (in days), subject to minimum of 30 days. If the original delivery period is less than 30 days, the additional time equals the original delivery period. The Purchaser may extend this calculated delivery duration up to the original delivery period while exercising the option clause. Bidders must comply with these terms.",
+    "page": 7
+   },
+   {
+    "n": 2,
+    "heading": "Buyer Added Bid Specific ATC",
+    "text": "Buyer uploaded ATC document Click here to view the file.",
+    "page": 7
+   },
+   {
+    "n": 3,
+    "heading": "Buyer Added Bid Specific ATC",
+    "text": "Buyer Added text based ATC clauses BIDDER MUST HAVE A TWICE TURNOVER OF BID VALUE AS PER GUJARAT GOVERMENT PURCHASE POLICY.. .. .",
+    "page": 7
+   }
+  ]
+ },
+ "profile": {
+  "name": "Example Small MSE Pvt Ltd",
+  "is_mse": true,
+  "is_startup": false,
+  "is_oem": false,
+  "avg_turnover_lakh": 40,
+  "experience_years": 2,
+  "documents": [
+   "Experience Criteria",
+   "Bidder Turnover"
+  ],
+  "address": "Plot 00, Example Industrial Area, Mumbai 400000",
+  "gstin": "27XXXXX0000X1ZX",
+  "pan": "XXXXX0000X",
+  "udyam_no": "UDYAM-MH-00-0000000",
+  "dpiit_no": null,
+  "signatory_name": "A. Kumar",
+  "signatory_designation": "Proprietor",
+  "place": "Mumbai",
+  "local_content_pct": 60
+ },
+ "result": {
+  "verdict": "eligible_with_exemption",
+  "checks": [
+   {
+    "id": "turnover",
+    "name": "Bidder turnover",
+    "required": "5 lakh",
+    "company": "40 lakh",
+    "status": "pass",
+    "reason": "40 lakh meets the 5 lakh asked",
+    "page": 1,
+    "clause": "Minimum Average Annual Turnover of the bidder (For the last 3 Financial Years): 5 Lakh (s)"
+   },
+   {
+    "id": "experience",
+    "name": "Past experience",
+    "required": "3 years",
+    "company": "2 years",
+    "status": "exempt",
+    "reason": "Waived for this firm under the MSE or startup relaxation",
+    "page": 1,
+    "clause": "Years of Past Experience Required for same/similar service: 3 Year (s)"
+   }
+  ],
+  "documents": [
+   {
+    "name": "Experience Criteria",
+    "status": "have",
+    "page": 2
+   },
+   {
+    "name": "Past Performance",
+    "status": "missing",
+    "page": 2
+   },
+   {
+    "name": "Bidder Turnover",
+    "status": "have",
+    "page": 2
+   },
+   {
+    "name": "Certificate (Requested in ATC)",
+    "status": "missing",
+    "page": 2
+   },
+   {
+    "name": "OEM Authorization Certificate",
+    "status": "missing",
+    "page": 2
+   },
+   {
+    "name": "OEM Annual Turnover",
+    "status": "missing",
+    "page": 2
+   },
+   {
+    "name": "Additional Doc 1 (Requested in ATC)",
+    "status": "missing",
+    "page": 2
+   },
+   {
+    "name": "Additional Doc 2 (Requested in ATC)",
+    "status": "missing",
+    "page": 2
+   },
+   {
+    "name": "Additional Doc 3 (Requested in ATC)",
+    "status": "missing",
+    "page": 2
+   },
+   {
+    "name": "Additional Doc 4 (Requested in ATC)",
+    "status": "missing",
+    "page": 2
+   }
+  ],
+  "warnings": [
+   {
+    "level": "high",
+    "title": "EMD of Rs 30,000 must be paid with the bid",
+    "detail": "A bid without the deposit is rejected.",
+    "page": 3,
+    "clause": "EMD Amount: 30000"
+   },
+   {
+    "level": "medium",
+    "title": "Performance guarantee of 5% for 6 months",
+    "detail": "Due after award, before the contract starts.",
+    "page": 3,
+    "clause": "ePBG Percentage(%): 5.00"
+   }
+  ]
+ }
+}

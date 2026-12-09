@@ -1,0 +1,20 @@
+{
+ "name": "Example MSE trader, profile half filled",
+ "is_mse": true,
+ "is_startup": false,
+ "is_oem": false,
+ "avg_turnover_lakh": 150,
+ "experience_years": 4,
+ "max_similar_qty_one_year": null,
+ "local_content_pct": null,
+ "oem_turnover_lakh": null,
+ "has_bis": null,
+ "udyam_no": "UDYAM-MH-00-0000000",
+ "documents": [
+  "Udyam (MSE) certificate",
+  "Bidder Turnover",
+  "Experience Criteria",
+  "Past Performance",
+  "OEM Authorization Certificate"
+ ]
+}
